@@ -1,24 +1,24 @@
 // めぐり帳（view-zukan）：スタンプ・本・物語・月のふり返り・県
-import { pagesForVol, frameOf, PREFS } from './config.js?v=0.39.2';
-import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=0.39.2';
-import { S, save } from './state.js?v=0.39.2';
-import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=0.39.2';
-import * as G from './game.js?v=0.39.2';
-import * as E from './events.js?v=0.39.2';
-import { storyImage, shareBlob, profileImage } from './share.js?v=0.39.2';
-import * as J from './journey.js?v=0.39.2';
-import * as R from './reading.js?v=0.39.2';
-import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=0.39.2';
-import { openSheet, startAdd } from './map_ui.js?v=0.39.2';
-import { openCard } from './card_ui.js?v=0.39.2';
-import { renderReading } from './reading_ui.js?v=0.39.2';
-import { nameModal } from './settings_ui.js?v=0.39.2';
-import { profileComplete } from './profile_ui.js?v=0.39.2';
-import { prologueHTML } from './quiz_ui.js?v=0.39.2'; // 物語のプロローグ（v0.33.0）
-import { openTitles } from './titles_ui.js?v=0.39.2'; // 称号の一覧（v0.33.2）
-import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=0.39.2'; // 日記（v0.39.0）
-import { renderCardBox } from './readcard.js?v=0.39.2'; // 読書カード（v0.39.0）
-import { renderShopTab } from './myshop_ui.js?v=0.39.2'; // 自分の本屋（v0.39.0）
+import { pagesForVol, frameOf, PREFS } from './config.js?v=0.39.3';
+import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=0.39.3';
+import { S, save } from './state.js?v=0.39.3';
+import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=0.39.3';
+import * as G from './game.js?v=0.39.3';
+import * as E from './events.js?v=0.39.3';
+import { storyImage, shareBlob, profileImage } from './share.js?v=0.39.3';
+import * as J from './journey.js?v=0.39.3';
+import * as R from './reading.js?v=0.39.3';
+import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=0.39.3';
+import { openSheet, startAdd } from './map_ui.js?v=0.39.3';
+import { openCard } from './card_ui.js?v=0.39.3';
+import { renderReading } from './reading_ui.js?v=0.39.3';
+import { nameModal } from './settings_ui.js?v=0.39.3';
+import { profileComplete } from './profile_ui.js?v=0.39.3';
+import { prologueHTML } from './quiz_ui.js?v=0.39.3'; // 物語のプロローグ（v0.33.0）
+import { openTitles } from './titles_ui.js?v=0.39.3'; // 称号の一覧（v0.33.2）
+import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=0.39.3'; // 日記（v0.39.0）
+import { renderCardBox } from './readcard.js?v=0.39.3'; // 読書カード（v0.39.0）
+import { renderShopTab } from './myshop_ui.js?v=0.39.3'; // 自分の本屋（v0.39.0）
 
 // ---------- 今日の物語 ----------
 function chapterHTML(ch, today = false) {

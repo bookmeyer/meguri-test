@@ -1,15 +1,15 @@
-// ブラウザ版からアプリへの引っ越しの案内（v0.39.2・2026-12-01 アプリ公開の日）
+// ブラウザ版からアプリへの引っ越しの案内（v0.39.2・2026-12-01 アプリ公開の日。v0.39.3 で見分け方と、移したあとのアイコンの消し方を足した）
 // 11/27 ぶっくまさん：ブラウザ版も続ける（「お願い」ではなく「おすすめ」の言い方）・お礼をつける
 //   案：ブラウザ版の地図に帯を1回／設定のいちばん上に「アプリ版にする」／1画面の手順／スマホの種類に合わせたストアのボタン
 // 12/1 ぶっくまさん「その案で良いです」＋「『アプリ版のみ』の機能の部分に『アプリ版に移行する』とあればよい」→ 日記と自分の本屋の案内にボタン
 // 記録を移すのは、前からある引き継ぎコード（transfer_ui.js）。アプリで受け取ると、称号「アプリへお引っ越し」と +100ページ（moveReward）
 // アプリ版（NATIVE）では何も出さない
-import { STORE_IOS, STORE_AND } from './config.js?v=0.39.2';
-import { esc, mobileOS, NATIVE, todayISO } from './util.js?v=0.39.2';
-import { S, save } from './state.js?v=0.39.2';
-import { openModal, closeModal } from './ui.js?v=0.39.2';
-import { openGiveCode, MOVE_PG } from './transfer_ui.js?v=0.39.2';
-import { showBand, hideBand } from './start_ui.js?v=0.39.2';
+import { STORE_IOS, STORE_AND } from './config.js?v=0.39.3';
+import { esc, mobileOS, NATIVE, todayISO } from './util.js?v=0.39.3';
+import { S, save } from './state.js?v=0.39.3';
+import { openModal, closeModal } from './ui.js?v=0.39.3';
+import { openGiveCode, MOVE_PG } from './transfer_ui.js?v=0.39.3';
+import { showBand, hideBand } from './start_ui.js?v=0.39.3';
 
 // スマホの種類に合わせたストアのボタン（パソコン・わからないときは両方）
 function storeButtons() {
@@ -33,6 +33,7 @@ export function openAppMove() {
       <li><b>アプリを開いて、コードを入れる</b><span class="muted small">最初の画面の「引き継ぎコードを入れる」に入れます（もう始めていたら、アプリの設定の「コードで受け取る」）。引っ越しのお礼に、称号「アプリへお引っ越し」と +${MOVE_PG}ページが届きます</span></li>
     </ol>
     <p class="muted small">ブラウザ版の記録は、移したあともこの端末に残ります。アプリで受け取ると、アプリの中の記録は、ここの記録に置きかわります。</p>
+    ${os ? '<p class="hint">ホーム画面にブラウザ版のアイコンを置いている方は、移したあと、そのアイコンを消して大丈夫です（アプリと同じ「本めぐり」のアイコンが2つ並ぶと、まちがえやすいため）。</p>' : ''}
     <div class="actions"><button type="button" class="btn ghost" id="am-close">閉じる</button></div>`);
   document.getElementById('am-close').onclick = closeModal;
   const code = document.getElementById('am-code');
@@ -46,6 +47,9 @@ export function appBandOnce() {
   showBand('app', '本めぐりのアプリができました。記録はそのまま移せます', [['くわしく', () => { hideBand('app'); openAppMove(); }]], 'add', true);
   return true;
 }
+
+// 画面の左上の小さな字：ブラウザ版だけ「本めぐり ブラウザ版」（v0.39.3・12/1 ぶっくまさん「アプリ版なのかブラウザ版なのか見分けがつかなくなります」）
+if (!NATIVE) { const el = document.querySelector('.brand-sub'); if (el) el.textContent = '本めぐり ブラウザ版'; }
 
 // 「アプリ版に移行する」などのボタン（data-appmove）：設定・日記と自分の本屋の「アプリ版のみ」の案内から
 document.addEventListener('click', (e) => {

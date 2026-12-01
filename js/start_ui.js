@@ -6,10 +6,10 @@
 // ・SNSのアプリの中では、上に帯（開くたび。× でその回は閉じる）。LINE は URL に印を付けて、Safari／Chrome で開き直してもらう
 // ・ホーム画面に追加の声かけは、最初の画面と、最初のスタンプの直後の2回まで（音・光・振動なし。帯で）
 // ・iPhone の Safari → アイコンの引っ越しは、引き継ぎコードで。移したあと、もとの場所で開くと「記録は移した先にあります」の帯
-import { $, esc, mobileOS, isStandalone, icon, inAppName } from './util.js?v=0.39.2';
-import { S, save } from './state.js?v=0.39.2';
-import { openModal, closeModal, toast } from './ui.js?v=0.39.2';
-import { openGiveCode, checkMoved } from './transfer_ui.js?v=0.39.2';
+import { $, esc, mobileOS, isStandalone, icon, inAppName, NATIVE } from './util.js?v=0.39.3';
+import { S, save } from './state.js?v=0.39.3';
+import { openModal, closeModal, toast } from './ui.js?v=0.39.3';
+import { openGiveCode, checkMoved } from './transfer_ui.js?v=0.39.3';
 
 // ---------- 開いた場所 ----------
 // SNSなどのアプリの中のブラウザなら、その名前（わからないアプリは 'app'）。ふつうのブラウザ・ホーム画面のアイコンなら ''
@@ -127,7 +127,28 @@ export function startBands() {
   setTimeout(check, 3500); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
 }
 function movedBand() {
-  showBand('moved', '記録は、移した先（ホーム画面のアイコンや新しい端末）にあります。ここで続けると、記録が分かれます', [['ここで続ける', () => { S.settings.movedStay = 1; save(); hideBand('moved'); }]], 'alert', true);
+  if (isStandalone() && !NATIVE) { movedScreen(); return; } // ホーム画面のブラウザ版のアイコンから開いたら、帯ではなく画面で「このアイコンは消して大丈夫」（v0.39.3）
+  showBand('moved', '記録は、移した先（アプリ・ホーム画面のアイコン・新しい端末）にあります。ここで続けると、記録が分かれます', [['ここで続ける', () => { S.settings.movedStay = 1; save(); hideBand('moved'); }]], 'alert', true); // 12/1：「アプリ」を足した
+}
+// 移したあと、ホーム画面のブラウザ版のアイコンから開いたとき（v0.39.3・12/1 ぶっくまさん「アプリに移行したあと…アンインストールの案内だせたりするの？ホーム画面に追加した人だけ」→「お願いします」）
+// 出すのは「コードが受け取られた」と確かめられた人だけ（iPhone はアイコンを消すと、その記録も消えるため）。「ここで続ける」を押すまで、開くたびに出す
+// ページからアイコンは消せないので、消し方を案内するだけ。本物のアプリが入っているかは、ブラウザ版からはわからない
+let movedShown = false;
+function movedScreen(tries = 0) {
+  if (movedShown || S.settings.movedStay || !S.settings.moved) return;
+  const busy = !$('#modal').hidden || !$('#onboard').hidden || $('#setup') || $('#pfask') || $('#tour');
+  if (busy) { if (tries < 40) setTimeout(() => movedScreen(tries + 1), 3000); return; } // ほかの画面が出ているあいだは待つ
+  movedShown = true;
+  const how = mobileOS() === 'ios'
+    ? '<ol class="plain"><li>ホーム画面に戻り、このブラウザ版のアイコンを長押しする</li><li>「ブックマークを削除」→「削除」を押す</li></ol><p class="hint">長押しして「Appを削除」と出るほうは、アプリの本めぐりです。そちらは消さないでください。</p>'
+    : '<ol class="plain"><li>ホーム画面に戻り、このブラウザ版のアイコンを長押しする</li><li>「アンインストール」か「削除」を押す（画面の上の「削除」まで、ずらす機種もあります）</li></ol>';
+  openModal(`<h2>記録は、移した先にあります</h2><p>このアイコン（ブラウザ版）の記録は、引き継ぎコードで、アプリ（または新しい端末）に移っています。<b>このアイコンは、消して大丈夫です。</b></p>
+    <h3>このアイコンの消し方</h3>${how}
+    <p class="hint">どちらがブラウザ版かわからないときは、開いてみてください。この画面が出るほう、左上に「本めぐり ブラウザ版」と出るほうが、ブラウザ版です。</p>
+    <p class="muted small">ここで続けることもできます。そのときは、アプリとここで記録が分かれます。</p>
+    <div class="actions"><button class="btn primary" id="mv-ok">わかった</button><button class="btn ghost" id="mv-stay">ここで続ける</button></div>`);
+  $('#mv-ok').onclick = closeModal;
+  $('#mv-stay').onclick = () => { S.settings.movedStay = 1; save(); closeModal(); };
 }
 
 // ---------- 最初のスタンプの直後に、もう1回だけ（声かけは全部で2回まで） ----------
