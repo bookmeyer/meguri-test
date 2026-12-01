@@ -1,21 +1,21 @@
 // 設定の画面と、そこから開くもの：見た目・着せ替え・アイコン・ハンドルネーム・参加コード・送るもののお知らせ・記録を守る・Googleマップの★
-import { SKINS, MAP_SKINS, APP_VER, TRIAL_ON, PROFILE_ON, POLICY_VER } from './config.js?v=0.39.5';
-import { openProfile, profileSummary } from './profile_ui.js?v=0.39.5';
-import { openAvatarPicker } from './setup_ui.js?v=0.39.5';
-import { openGiveCode, openTakeCode, moveReward, fromOf } from './transfer_ui.js?v=0.39.5';
-import { homeTip, inAppName } from './start_ui.js?v=0.39.5';
-import { HOME_WEB } from './appmove_ui.js?v=0.39.5'; // ホーム画面のアイコンから開いている人への言葉（v0.39.3）
-import { $, esc, fmtDist, icon, $$, mobileOS, isStandalone, emit, todayISO, NATIVE } from './util.js?v=0.39.5';
-import { S, save, parseImport, replace, reset, exportJSON } from './state.js?v=0.39.5';
-import { sfx } from './audio.js?v=0.39.5';
-import { POS } from './position.js?v=0.39.5';
-import { addCustom, STORES, DATA_DATE, rebuild, unhideAll } from './data.js?v=0.39.5';
-import * as MAP from './map.js?v=0.39.5';
-import * as E from './events.js?v=0.39.5';
-import * as GI from './gimport.js?v=0.39.5';
-import { openModal, closeModal, toast, refreshHud, switchView, confirmBox } from './ui.js?v=0.39.5';
-import { applyMapStates, updateNear, updateAreaChip, setTrialUI } from './map_ui.js?v=0.39.5';
-import { openInbox } from './inbox_ui.js?v=0.39.5';
+import { SKINS, MAP_SKINS, APP_VER, TRIAL_ON, PROFILE_ON, POLICY_VER } from './config.js?v=0.39.6';
+import { openProfile, profileSummary } from './profile_ui.js?v=0.39.6';
+import { openAvatarPicker } from './setup_ui.js?v=0.39.6';
+import { openGiveCode, openTakeCode, moveReward, fromOf } from './transfer_ui.js?v=0.39.6';
+import { homeTip, inAppName } from './start_ui.js?v=0.39.6';
+import { HOME_WEB } from './appmove_ui.js?v=0.39.6'; // ホーム画面のアイコンから開いている人への言葉（v0.39.3）
+import { $, esc, fmtDist, icon, $$, mobileOS, isStandalone, emit, todayISO, NATIVE } from './util.js?v=0.39.6';
+import { S, save, parseImport, replace, reset, exportJSON } from './state.js?v=0.39.6';
+import { sfx } from './audio.js?v=0.39.6';
+import { POS } from './position.js?v=0.39.6';
+import { addCustom, STORES, DATA_DATE, rebuild, unhideAll } from './data.js?v=0.39.6';
+import * as MAP from './map.js?v=0.39.6';
+import * as E from './events.js?v=0.39.6';
+import * as GI from './gimport.js?v=0.39.6';
+import { openModal, closeModal, toast, refreshHud, switchView, confirmBox } from './ui.js?v=0.39.6';
+import { applyMapStates, updateNear, updateAreaChip, setTrialUI } from './map_ui.js?v=0.39.6';
+import { openInbox } from './inbox_ui.js?v=0.39.6';
 
 // ---------- Googleマップの★を読み込む ----------
 export function googleHelp() {
@@ -71,7 +71,7 @@ export function renderSettings() {
     ${TRIAL_ON ? `<div class="setting"><div><div class="l">お試し歩き</div><div class="s">地図を押した場所に自分がいることにする（作る人が試す用）</div></div><button class="switch ${POS.fake ? 'on' : ''}" id="st-trial" role="switch" aria-checked="${POS.fake}" aria-label="お試し歩き"></button></div>` : ''}
     ${PROFILE_ON ? `<h3>プロフィール</h3><div class="setting"><div><div class="l">プロフィール</div><div class="s">世代・性別・本の買い方など。答えなくても使えます。${esc(profileSummary())}</div></div><button class="btn" id="st-profile">入れる・変える</button></div>` : ''}
     <h3>記録</h3>
-    ${mobileOS() || inAppName() ? `<div class="setting"><div><div class="l">記録を守る</div><div class="s">${isStandalone() ? 'ホーム画面のアイコンから開いています。記録が消えにくい開き方です' : inAppName() ? 'アプリの中で開いています。Safari（Android は Chrome）で開き直すと、記録が残りやすくなります' : 'ホーム画面に追加して、アイコンから開くと、記録が消えにくくなります'}</div></div>${isStandalone() ? '' : '<button class="btn" id="st-home">やり方</button>'}</div>` : ''}
+    ${!NATIVE && (mobileOS() || inAppName()) ? `<div class="setting"><div><div class="l">記録を守る</div><div class="s">${isStandalone() ? 'ホーム画面のアイコンから開いています。アプリ版にすると、さらに消えにくくなります' : inAppName() ? 'アプリの中で開いています。ストアのアプリか、Safari（Android は Chrome）で開くと、記録が残りやすくなります' : 'アプリ版にすると、記録が消えにくくなります（いちばん上の「アプリ版にする」から）。ブラウザのまま使うなら、ホーム画面に追加すると消えにくくなります'}</div></div>${isStandalone() ? '' : '<button class="btn" id="st-home">やり方</button>'}</div>` : ''}
     <div class="setting"><div><div class="l">書き出す</div><div class="s">（読んだ場所・最後にいた場所も入ります。人に渡さないでください）スタンプ・カード・ページをファイルに</div></div><button class="btn" id="st-export">書き出す</button></div>
     <div class="setting"><div><div class="l">読み込む</div><div class="s">書き出したファイルから置き換え</div></div><label class="btn">読み込む<input type="file" id="st-import" accept="application/json" hidden></label></div>
     <div class="setting stack"><div><div class="l">引き継ぎコード</div><div class="s">機種変更や、ホーム画面のアイコンに移すときに。記録を暗号にして24時間だけ預け、新しい端末でコードを入れて受け取ります（運営も中身を読めません）</div></div><div class="avatar-ctl"><button class="btn" id="st-tc-give">コードを出す</button><button class="btn" id="st-tc-take">コードで受け取る</button></div></div>

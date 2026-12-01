@@ -4,22 +4,22 @@
 // 12/1 ぶっくまさん「その案で良いです」＋「『アプリ版のみ』の機能の部分に『アプリ版に移行する』とあればよい」→ 日記と自分の本屋の案内にボタン
 // 記録を移すのは、前からある引き継ぎコード（transfer_ui.js）。アプリで受け取ると、称号「アプリへお引っ越し」と +100ページ（moveReward）
 // アプリ版（NATIVE）では何も出さない
-import { STORE_IOS, STORE_AND } from './config.js?v=0.39.5';
-import { esc, mobileOS, NATIVE, todayISO, isStandalone } from './util.js?v=0.39.5';
-import { S, save } from './state.js?v=0.39.5';
-import { openModal, closeModal } from './ui.js?v=0.39.5';
-import { openGiveCode, MOVE_PG } from './transfer_ui.js?v=0.39.5';
-import { showBand, hideBand } from './start_ui.js?v=0.39.5';
+import { STORE_IOS, STORE_AND } from './config.js?v=0.39.6';
+import { esc, mobileOS, NATIVE, todayISO, isStandalone } from './util.js?v=0.39.6';
+import { S, save } from './state.js?v=0.39.6';
+import { openModal, closeModal } from './ui.js?v=0.39.6';
+import { openGiveCode, MOVE_PG } from './transfer_ui.js?v=0.39.6';
+import { showBand, hideBand } from './start_ui.js?v=0.39.6';
 
 // ホーム画面のアイコンから開いている人（もう「アプリを入れた」と思っている人が多い）には、ひとこと足す（v0.39.3・12/1 ぶっくまさん「『ブラウザ版』ってすでにホーム版の人はわかるの？」→「お願いします」）
 export const HOME_WEB = () => !NATIVE && isStandalone();
 const storeName = () => (mobileOS() === 'ios' ? 'App Store' : mobileOS() === 'android' ? 'Google Play' : 'App Store・Google Play');
 
 // スマホの種類に合わせたストアのボタン（パソコン・わからないときは両方）
-function storeButtons() {
+export function storeButtons(cls = '') {
   const os = mobileOS();
-  const ios = `<a class="btn primary am-store" href="${esc(STORE_IOS)}" target="_blank" rel="noopener">App Store で見る</a>`;
-  const and = `<a class="btn primary am-store" href="${esc(STORE_AND)}" target="_blank" rel="noopener">Google Play で見る</a>`;
+  const ios = `<a class="btn primary am-store ${cls}" href="${esc(STORE_IOS)}" target="_blank" rel="noopener">App Store で見る</a>`;
+  const and = `<a class="btn primary am-store ${cls}" href="${esc(STORE_AND)}" target="_blank" rel="noopener">Google Play で見る</a>`;
   return os === 'ios' ? ios : os === 'android' ? and : ios + and;
 }
 
