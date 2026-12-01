@@ -811,7 +811,9 @@ details.chap-pro summary b{font-family:var(--display);font-weight:400}
 .ms-thumb{position:relative}.ms-thumb-sign{position:absolute;left:-10px;top:-10px;line-height:0}
 .sg-photo{flex-direction:column;gap:0;font-size:10px;font-weight:700;color:var(--ink-2);border:2px dashed var(--line-2)}.sg-photo.on{border-style:solid}.sg-cam{font-size:18px;line-height:1}
 /* ブラウザ版からアプリへの引っ越しの案内（v0.39.2・12/1） */
-.setting.am-row{background:var(--card);border:2px solid var(--edge);border-radius:var(--r-m);padding:10px 12px;margin:4px 0 10px}
+.setting.am-row{background:var(--gold);color:var(--on-color);border:var(--edge-w) solid var(--edge);border-radius:var(--r-m);box-shadow:var(--hard-s);padding:10px 12px;margin:4px 0 12px}
+.setting.am-row .s{color:var(--on-color)}
+#band-app{background:var(--gold);color:var(--on-color)} /* 12/1 ぶっくまさん「アプリ版が白で目立ちません」→ 檸檬色に（v0.39.5） */
 .am-only{background:var(--paper-2,var(--card));border:1.5px dashed var(--line-2);border-radius:var(--r-m);padding:8px 12px;margin:8px 0;font-size:14px}
 .am-only ul{margin:4px 0 0}
 .am-steps{margin:10px 0 6px;padding-left:1.4em}

@@ -4,12 +4,12 @@
 // 12/1 ぶっくまさん「その案で良いです」＋「『アプリ版のみ』の機能の部分に『アプリ版に移行する』とあればよい」→ 日記と自分の本屋の案内にボタン
 // 記録を移すのは、前からある引き継ぎコード（transfer_ui.js）。アプリで受け取ると、称号「アプリへお引っ越し」と +100ページ（moveReward）
 // アプリ版（NATIVE）では何も出さない
-import { STORE_IOS, STORE_AND } from './config.js?v=0.39.4';
-import { esc, mobileOS, NATIVE, todayISO, isStandalone } from './util.js?v=0.39.4';
-import { S, save } from './state.js?v=0.39.4';
-import { openModal, closeModal } from './ui.js?v=0.39.4';
-import { openGiveCode, MOVE_PG } from './transfer_ui.js?v=0.39.4';
-import { showBand, hideBand } from './start_ui.js?v=0.39.4';
+import { STORE_IOS, STORE_AND } from './config.js?v=0.39.5';
+import { esc, mobileOS, NATIVE, todayISO, isStandalone } from './util.js?v=0.39.5';
+import { S, save } from './state.js?v=0.39.5';
+import { openModal, closeModal } from './ui.js?v=0.39.5';
+import { openGiveCode, MOVE_PG } from './transfer_ui.js?v=0.39.5';
+import { showBand, hideBand } from './start_ui.js?v=0.39.5';
 
 // ホーム画面のアイコンから開いている人（もう「アプリを入れた」と思っている人が多い）には、ひとこと足す（v0.39.3・12/1 ぶっくまさん「『ブラウザ版』ってすでにホーム版の人はわかるの？」→「お願いします」）
 export const HOME_WEB = () => !NATIVE && isStandalone();
@@ -45,11 +45,13 @@ export function openAppMove() {
   if (code) code.onclick = () => { closeModal(); openGiveCode(); };
 }
 
-// 地図の帯（ブラウザ版で1回だけ）。出したら true
+// 地図の帯（ブラウザ版）。出したら true
+// 12/1 ぶっくまさん「『消す』ボタンを押されるまでは残すのはどう？」→ 開くたびに出す。「消す」を押したら、もう出さない（× はその回だけ閉じる）（v0.39.5。前は1回だけ）
 export function appBandOnce() {
-  if (NATIVE || S.settings.appBand || S.settings.moved) return false;
-  S.settings.appBand = todayISO(); save();
-  showBand('app', HOME_WEB() ? 'ストアから入れる本めぐりのアプリができました。いまのアイコンは、ブラウザで動く「ブラウザ版」です。記録はそのまま移せます' : '本めぐりのアプリができました。記録はそのまま移せます', [['くわしく', () => { hideBand('app'); openAppMove(); }]], 'add', true);
+  if (NATIVE || S.settings.appBandOff || S.settings.moved) return false;
+  if (!S.settings.appBand) { S.settings.appBand = todayISO(); save(); } // はじめて出した日
+  showBand('app', HOME_WEB() ? 'ストアから入れる本めぐりのアプリができました。いまのアイコンは、ブラウザで動く「ブラウザ版」です。記録はそのまま移せます' : '本めぐりのアプリができました。記録はそのまま移せます',
+    [['くわしく', () => { hideBand('app'); openAppMove(); }], ['消す', () => { S.settings.appBandOff = todayISO(); save(); hideBand('app'); }]], 'add', true);
   return true;
 }
 
