@@ -1,39 +1,40 @@
 // 起動：記録を読み、データを取り、地図を出し、部品をつなぐ
-import { APP_VER, TRIAL_ON, POLICY_VER, MAP_CREDIT } from './config.js?v=0.39.1';
-import { $, on, $$, isStandalone, mobileOS, emit, NATIVE, APPX_READ } from './util.js?v=0.39.1';
-import { load, S, save } from './state.js?v=0.39.1';
-import * as AUDIO from './audio.js?v=0.39.1';
-import { POS, setPos, setFollow, jumped } from './position.js?v=0.39.1';
-import { loadAll, STORES } from './data.js?v=0.39.1';
-import * as MAP from './map.js?v=0.39.1';
-import * as E from './events.js?v=0.39.1';
-import * as SH from './shops.js?v=0.39.1';
-import * as G from './game.js?v=0.39.1';
-import { renderShopChips } from './ui.js?v=0.39.1';
-import * as J from './journey.js?v=0.39.1';
-import * as R from './reading.js?v=0.39.1';
-import { toast, closeSheet, refreshHud, currentView, switchView, setSub, closeModal } from './ui.js?v=0.39.1';
-import { NEAR, openSheet, refreshSheet, applyMapStates, updateNear, showWantAlerts, updateAreaChip, setupSearch, watchDock, locate, setTrialUI, warp, goPrefHome, updateBubbles, jumpTo } from './map_ui.js?v=0.39.1';
-import * as RU from './reading_ui.js?v=0.39.1';
-import { renderRadar } from './radar_ui.js?v=0.39.1';
-import { renderZukan } from './zukan_ui.js?v=0.39.1';
-import { renderMissions, openEventStores } from './mission_ui.js?v=0.39.1';
-import { joinNotice, privacyNotice, policyNotice, renderSettings, applyTheme } from './settings_ui.js?v=0.39.1';
-import * as ST from './start_ui.js?v=0.39.1'; // はじめの画面・SNSの中の帯・ホーム画面に追加の声かけ・「移りました」の帯（v0.28.0）
-import { showOnboarding } from './onboard_ui.js?v=0.39.1';
-import * as UI0 from './ui.js?v=0.39.1'; // 試す入口（__honya）用
-import * as MU from './map_ui.js?v=0.39.1'; // 試す入口（__honya）用
-import * as CU from './checkin_ui.js?v=0.39.1'; // 試す入口（__honya）用
-import * as KU from './card_ui.js?v=0.39.1'; // 試す入口（__honya）用
-import * as SU from './settings_ui.js?v=0.39.1'; // 試す入口（__honya）用
-import * as RAD from './radar_ui.js?v=0.39.1'; // 試す入口（__honya）用
-import * as ZU from './zukan_ui.js?v=0.39.1'; // 試す入口（__honya）用
-import { startTour, autoTour } from './tour_ui.js?v=0.39.1';
-import { requireSetup, setupDone } from './setup_ui.js?v=0.39.1';
-import * as QZ from './quiz_ui.js?v=0.39.1'; // 9つの質問（v0.33.0）
-import * as MSH from './myshop.js?v=0.39.1'; // 自分の本屋（v0.39.0）
-import * as MSU from './myshop_ui.js?v=0.39.1';
-import * as RC from './readcard.js?v=0.39.1'; // 読書カード（v0.39.0）
+import { APP_VER, TRIAL_ON, POLICY_VER, MAP_CREDIT } from './config.js?v=0.39.2';
+import { $, on, $$, isStandalone, mobileOS, emit, NATIVE, APPX_READ } from './util.js?v=0.39.2';
+import { load, S, save } from './state.js?v=0.39.2';
+import * as AUDIO from './audio.js?v=0.39.2';
+import { POS, setPos, setFollow, jumped } from './position.js?v=0.39.2';
+import { loadAll, STORES } from './data.js?v=0.39.2';
+import * as MAP from './map.js?v=0.39.2';
+import * as E from './events.js?v=0.39.2';
+import * as SH from './shops.js?v=0.39.2';
+import * as G from './game.js?v=0.39.2';
+import { renderShopChips } from './ui.js?v=0.39.2';
+import * as J from './journey.js?v=0.39.2';
+import * as R from './reading.js?v=0.39.2';
+import { toast, closeSheet, refreshHud, currentView, switchView, setSub, closeModal } from './ui.js?v=0.39.2';
+import { NEAR, openSheet, refreshSheet, applyMapStates, updateNear, showWantAlerts, updateAreaChip, setupSearch, watchDock, locate, setTrialUI, warp, goPrefHome, updateBubbles, jumpTo } from './map_ui.js?v=0.39.2';
+import * as RU from './reading_ui.js?v=0.39.2';
+import { renderRadar } from './radar_ui.js?v=0.39.2';
+import { renderZukan } from './zukan_ui.js?v=0.39.2';
+import { renderMissions, openEventStores } from './mission_ui.js?v=0.39.2';
+import { joinNotice, privacyNotice, policyNotice, renderSettings, applyTheme } from './settings_ui.js?v=0.39.2';
+import * as ST from './start_ui.js?v=0.39.2'; // はじめの画面・SNSの中の帯・ホーム画面に追加の声かけ・「移りました」の帯（v0.28.0）
+import { showOnboarding } from './onboard_ui.js?v=0.39.2';
+import * as AM from './appmove_ui.js?v=0.39.2'; // ブラウザ版からアプリへの引っ越しの案内（v0.39.2・12/1 アプリ公開）
+import * as UI0 from './ui.js?v=0.39.2'; // 試す入口（__honya）用
+import * as MU from './map_ui.js?v=0.39.2'; // 試す入口（__honya）用
+import * as CU from './checkin_ui.js?v=0.39.2'; // 試す入口（__honya）用
+import * as KU from './card_ui.js?v=0.39.2'; // 試す入口（__honya）用
+import * as SU from './settings_ui.js?v=0.39.2'; // 試す入口（__honya）用
+import * as RAD from './radar_ui.js?v=0.39.2'; // 試す入口（__honya）用
+import * as ZU from './zukan_ui.js?v=0.39.2'; // 試す入口（__honya）用
+import { startTour, autoTour } from './tour_ui.js?v=0.39.2';
+import { requireSetup, setupDone } from './setup_ui.js?v=0.39.2';
+import * as QZ from './quiz_ui.js?v=0.39.2'; // 9つの質問（v0.33.0）
+import * as MSH from './myshop.js?v=0.39.2'; // 自分の本屋（v0.39.0）
+import * as MSU from './myshop_ui.js?v=0.39.2';
+import * as RC from './readcard.js?v=0.39.2'; // 読書カード（v0.39.0）
 
 async function boot() {
   if (ST.lineEscape()) return; ST.stripLineMark(); // LINE の中なら、Safari／Chrome で開き直してもらう（v0.28.0）
@@ -89,7 +90,7 @@ async function boot() {
   $('#sheet-close').onclick = closeSheet;
   $('#modal').addEventListener('click', (e) => { if (e.target.id === 'modal') closeModal(); });
   $('#btn-add').onclick = () => MU.startAdd(); // 地図にない本屋を知らせる（地図の右上の＋・v0.32.2）
-  $('#btn-locate').onclick = locate; watchDock(); // ＋（地図にない本屋）は、検索で見つからなかったときに出す（v0.23.0） $('#btn-trial').hidden = !TRIAL_ON; $('#btn-trial').onclick = () => { AUDIO.unlock(); setTrialUI(!POS.fake); }; $('#btn-warp').onclick = () => warp();
+  $('#btn-locate').onclick = locate; watchDock(); $('#btn-trial').hidden = !TRIAL_ON; $('#btn-trial').onclick = () => { AUDIO.unlock(); setTrialUI(!POS.fake); }; $('#btn-warp').onclick = () => warp(); // ＋（地図にない本屋）は、検索で見つからなかったときに出す（v0.23.0）。11/28：v0.23.0 からこのコメントが前に入っていて、足あと（お試し歩き）とワープのボタンが出ていなかった（App Store の審査で見つかった）→ コメントを後ろへ
   $('#btn-settings').onclick = () => switchView('settings'); $('#lv-btn').onclick = () => switchView('zukan');
   document.addEventListener('pointerdown', AUDIO.unlock, { once: true });
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
@@ -152,6 +153,7 @@ async function boot() {
   const nudges = (tries = 0) => {
     if (!S.seen || POS.fake) return;
     if ($('#setup') || $('#pfask') || !$('#onboard').hidden || !$('#modal').hidden || $('#tour')) { if (tries < 24) setTimeout(() => nudges(tries + 1), 5000); return; } // ほかの画面が出ているあいだは待つ
+    if (AM.appBandOnce()) return; // ブラウザ版だけ：「アプリができました」の帯を1回（v0.39.2）
     if (!APPX_READ) return; // 1分読む・読書カード（ブラウザ版は、出すと決めるまで出さない）
     if (oneLater0 && !S.settings.oneNudge && !RC.hasShiori() && !S.trip) { S.settings.oneNudge = 1; save(); ST.showBand('one', '第1章は、まだ白紙です。1分読むと、はじまります', [['1分読む', () => { ST.hideBand('one'); RU.startOne(); }]], 'book'); return; }
     const cur = RC.thisMonth(); if (S.settings.rcNote === cur) return;

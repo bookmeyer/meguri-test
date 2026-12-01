@@ -1,11 +1,11 @@
 // 最初の案内（はじめて開いたとき）
-import { mobileOS, isStandalone, $, esc, icon } from './util.js?v=0.39.1';
-import { S, save } from './state.js?v=0.39.1';
-import { stampSVG, STORES } from './data.js?v=0.39.1';
-import * as MAP from './map.js?v=0.39.1';
-import { cleanHandle } from './settings_ui.js?v=0.39.1';
-import { TRIAL_ON, POLICY_VER } from './config.js?v=0.39.1';
-import { openTakeCode } from './transfer_ui.js?v=0.39.1';
+import { mobileOS, isStandalone, $, esc, icon, NATIVE } from './util.js?v=0.39.2';
+import { S, save } from './state.js?v=0.39.2';
+import { stampSVG, STORES } from './data.js?v=0.39.2';
+import * as MAP from './map.js?v=0.39.2';
+import { cleanHandle } from './settings_ui.js?v=0.39.2';
+import { TRIAL_ON, POLICY_VER } from './config.js?v=0.39.2';
+import { openTakeCode } from './transfer_ui.js?v=0.39.2';
 
 // ---------- 最初の案内 ----------
 export function showOnboarding(onDone) {
@@ -19,7 +19,7 @@ export function showOnboarding(onDone) {
   pages.splice(1, 0, { art: `<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="#FBEFD6" stroke="#1B1B1B" stroke-width="2.5"/><rect x="40" y="50" width="62" height="90" rx="6" fill="#FF6A48" stroke="#1B1B1B" stroke-width="2.5"/><path d="M52 50v90" stroke="#1B1B1B" stroke-width="2"/><rect x="60" y="68" width="32" height="5" rx="2.5" fill="#FFFFFF"/><rect x="60" y="80" width="24" height="5" rx="2.5" fill="#FFFFFF"/><g transform="rotate(7 132 112)"><rect x="96" y="80" width="74" height="62" rx="5" fill="#FFFDF5" stroke="#1B1B1B" stroke-width="2"/><path d="M106 98h54M106 114h54M106 130h40" stroke="#E6DCC6" stroke-width="1.5"/><path d="M107 96q6-6 12 0t12 0t12 0t10-1M107 112q6-6 12 0t12 0t12 0M107 128q6-6 12 0t12 0" fill="none" stroke="#5A554D" stroke-width="2" stroke-linecap="round"/></g><g transform="translate(150 58)"><circle r="15" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="2"/><path d="M-9.5-5.8q4.75-2.6 9.5 0v12q-4.75-2.6-9.5 0zM0-5.8q4.75-2.6 9.5 0v12q-4.75-2.6-9.5 0z" fill="#FF6A48" stroke="#1B1B1B" stroke-width="1.6" stroke-linejoin="round"/></g></svg>`, h: 'お店には、書店員さんの1冊が待っている', p: '本のマークがついたお店には、書店員さんがすすめる1冊があります。書名とひとことは誰でも読めます。そのお店でスタンプを押すと、手書きのカードが見られます。' });
   // 「ホーム画面に追加」の1枚は、いちばん最初の画面（start_ui.js の startGate）に移した（v0.28.0。11/19 ぶっくまさん「一番最初にもいれるのはどう？」）
   // ホーム画面のアイコンで初めて開いた人には、1枚目に「引き継ぎコードで移せます」を大きく出す（iPhone は Safari とアイコンで記録の置き場所が別）
-  const moveBox = isStandalone() ? `<div class="ob-move"><b>${mobileOS() === 'ios' ? 'Safariで遊んでいた方へ' : '前の端末やブラウザで遊んでいた方へ'}</b><span>記録は、引き継ぎコードで移せます。</span><button type="button" class="btn" id="ob-take0">引き継ぎコードを入れる</button></div>` : '';
+  const moveBox = isStandalone() ? `<div class="ob-move"><b>${NATIVE ? 'ブラウザ版で遊んでいた方へ' : mobileOS() === 'ios' ? 'Safariで遊んでいた方へ' : '前の端末やブラウザで遊んでいた方へ'}</b><span>${NATIVE ? '記録は、引き継ぎコードで移せます。引っ越しのお礼もあります。' : '記録は、引き継ぎコードで移せます。'}</span><button type="button" class="btn" id="ob-take0">引き継ぎコードを入れる</button></div>` : '';
   let i = 0; const box = $('#onboard-box');
   const take = () => { $('#onboard').hidden = true; openTakeCode(() => setTimeout(() => location.reload(), 600), () => { $('#onboard').hidden = false; }); }; // 引き継ぎコード（v0.22.0）
   const draw = () => { const p = pages[i]; const last = i === pages.length - 1;

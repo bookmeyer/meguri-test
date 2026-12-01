@@ -1,7 +1,10 @@
 // 設定値（数字はここだけで変える）
 
-export const APP_VER = '0.39.1';
+export const APP_VER = '0.39.2';
 export const STORAGE_KEY = 'honya_map_v3';
+// アプリのストア（2026-12-01 公開。iPhone＝App Store の番号 6838997448・Android＝com.tsunagubooks.meguri）。ブラウザ版からアプリへの引っ越しの案内で使う（v0.39.2）
+export const STORE_IOS = 'https://apps.apple.com/jp/app/id6838997448';
+export const STORE_AND = 'https://play.google.com/store/apps/details?id=com.tsunagubooks.meguri';
 // お試し歩き（地図を押した所にいることにする）：遊ぶ人には出さない（11/3 ぶっくまさん「OFFにしたい」）。作る人が試すときは localStorage の meguri_trial を 1 に
 export const TRIAL_ON = (() => { try { return localStorage.getItem('meguri_trial') === '1'; } catch (e) { return false; } })();
 // プロフィール（v0.20.0）：v0.20.2 から遊ぶ人にも出す（プライバシーポリシーを載せ、サーバーに profile.php が置かれたため）

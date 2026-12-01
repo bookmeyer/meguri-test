@@ -2,11 +2,11 @@
 // めぐり帳の「物語」で、その日の章の下に「この日のこと」を書ける・直せる。前の日にも、スタンプも読書もない日にも書ける（書いた日は物語の章になる。journey.js の activeDates）
 // 1日2,000字まで。保存はこの端末の中だけ（S.diary。運営には送らない。送るのは「日記を書いた日」の回数だけ）。書き出し・読み込み・引き継ぎコードに入る
 // あとで本の形に書き出せるように、日付ごとに分けて残す（{ 'YYYY-MM-DD': { s: 文, t: 書いた時刻 } }）。作らないもの：本の形の書き出し・注文、日記を人に見せる場所
-import { DIARY_MAX } from './config.js?v=0.39.1';
-import { esc, $, todayISO, emit } from './util.js?v=0.39.1';
-import { S, save } from './state.js?v=0.39.1';
-import { openModal, closeModal, toast, confirmBox } from './ui.js?v=0.39.1';
-import { countAct } from './events.js?v=0.39.1';
+import { DIARY_MAX } from './config.js?v=0.39.2';
+import { esc, $, todayISO, emit } from './util.js?v=0.39.2';
+import { S, save } from './state.js?v=0.39.2';
+import { openModal, closeModal, toast, confirmBox } from './ui.js?v=0.39.2';
+import { countAct } from './events.js?v=0.39.2';
 
 const WD = '日月火水木金土';
 export const dayLabel = (d) => { const [y, m, dd] = d.split('-').map(Number); return `${y}年${m}月${dd}日（${WD[new Date(y, m - 1, dd).getDay()]}）`; };
@@ -25,7 +25,7 @@ export function diaryHTML(d) {
   return `<div class="diary"><div class="dy-h">この日のこと<span class="app-only">アプリ版のみ</span></div>${s ? `<div class="dy-body">${s.split('\n').map((p) => `<p>${p ? esc(p) : '&nbsp;'}</p>`).join('')}</div><button type="button" class="linkish dy-edit" data-dy="${esc(d)}">✎ 直す</button>` : `<button type="button" class="btn small dy-write" data-dy="${esc(d)}">✎ この日のことを書く</button>`}</div>`;
 }
 // ブラウザ版：日記はアプリ版だけ（11/26 ぶっくまさん「日記と自分の本屋は、常に『アプリ版のみ』と表示しておくとよい」）。今日の章の下にだけ、小さく
-export const diaryTeaser = () => '<div class="diary off"><div class="dy-h">この日のこと<span class="app-only">アプリ版のみ</span></div><p class="muted small">本めぐりのアプリ（Android・iPhone）では、その日の章の下に日記を書けます。</p></div>';
+export const diaryTeaser = () => '<div class="diary off"><div class="dy-h">この日のこと<span class="app-only">アプリ版のみ</span></div><p class="muted small">本めぐりのアプリ（Android・iPhone）では、その日の章の下に日記を書けます。</p><button type="button" class="btn small am-go" data-appmove>アプリ版に移行する</button></div>'; // 12/1 ぶっくまさん「『アプリ版のみ』の機能の部分に『アプリ版に移行する』」（v0.39.2）
 // 書きかけ（窓の外を押して閉じても消えないように。端末の中だけ）
 const DRAFT = 'meguri_diary_draft';
 const getDraft = () => { try { return JSON.parse(localStorage.getItem(DRAFT) || 'null'); } catch (e) { return null; } };

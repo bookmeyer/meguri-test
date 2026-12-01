@@ -1,0 +1,55 @@
+// ブラウザ版からアプリへの引っ越しの案内（v0.39.2・2026-12-01 アプリ公開の日）
+// 11/27 ぶっくまさん：ブラウザ版も続ける（「お願い」ではなく「おすすめ」の言い方）・お礼をつける
+//   案：ブラウザ版の地図に帯を1回／設定のいちばん上に「アプリ版にする」／1画面の手順／スマホの種類に合わせたストアのボタン
+// 12/1 ぶっくまさん「その案で良いです」＋「『アプリ版のみ』の機能の部分に『アプリ版に移行する』とあればよい」→ 日記と自分の本屋の案内にボタン
+// 記録を移すのは、前からある引き継ぎコード（transfer_ui.js）。アプリで受け取ると、称号「アプリへお引っ越し」と +100ページ（moveReward）
+// アプリ版（NATIVE）では何も出さない
+import { STORE_IOS, STORE_AND } from './config.js?v=0.39.2';
+import { esc, mobileOS, NATIVE, todayISO } from './util.js?v=0.39.2';
+import { S, save } from './state.js?v=0.39.2';
+import { openModal, closeModal } from './ui.js?v=0.39.2';
+import { openGiveCode, MOVE_PG } from './transfer_ui.js?v=0.39.2';
+import { showBand, hideBand } from './start_ui.js?v=0.39.2';
+
+// スマホの種類に合わせたストアのボタン（パソコン・わからないときは両方）
+function storeButtons() {
+  const os = mobileOS();
+  const ios = `<a class="btn primary am-store" href="${esc(STORE_IOS)}" target="_blank" rel="noopener">App Store で見る</a>`;
+  const and = `<a class="btn primary am-store" href="${esc(STORE_AND)}" target="_blank" rel="noopener">Google Play で見る</a>`;
+  return os === 'ios' ? ios : os === 'android' ? and : ios + and;
+}
+
+// 1画面の手順
+export function openAppMove() {
+  if (NATIVE) return;
+  const os = mobileOS();
+  const has = Object.keys(S.stamps || {}).length + (S.cards || []).length > 0;
+  openModal(`<h2>アプリ版にする</h2>
+    <p>本めぐりのアプリ（${os === 'ios' ? 'iPhone' : os === 'android' ? 'Android' : 'iPhone・Android'}）ができました。いまの記録は、そのまま移せます。ブラウザ版も、このまま使えます。</p>
+    <div class="am-only"><b>アプリ版だけのもの</b><ul class="plain"><li>自分の本屋（出会った本が、棚に並ぶ）</li><li>その日のことを書く日記</li><li>読んでいるあいだの「読書中」の表示（お知らせ・ロック画面）</li></ul></div>
+    <ol class="am-steps">
+      <li><b>アプリを入れる</b><div class="am-btns">${storeButtons()}</div></li>
+      <li><b>ここで、引き継ぎコードを出す</b><span class="muted small">${has ? 'スタンプや本などの記録を、12文字のコードで移します。コードは24時間使えます' : 'まだ記録がなければ、②③はいりません。アプリでそのまま始めてください'}</span>${has ? '<div class="am-btns"><button type="button" class="btn" id="am-code">引き継ぎコードを出す</button></div>' : ''}</li>
+      <li><b>アプリを開いて、コードを入れる</b><span class="muted small">最初の画面の「引き継ぎコードを入れる」に入れます（もう始めていたら、アプリの設定の「コードで受け取る」）。引っ越しのお礼に、称号「アプリへお引っ越し」と +${MOVE_PG}ページが届きます</span></li>
+    </ol>
+    <p class="muted small">ブラウザ版の記録は、移したあともこの端末に残ります。アプリで受け取ると、アプリの中の記録は、ここの記録に置きかわります。</p>
+    <div class="actions"><button type="button" class="btn ghost" id="am-close">閉じる</button></div>`);
+  document.getElementById('am-close').onclick = closeModal;
+  const code = document.getElementById('am-code');
+  if (code) code.onclick = () => { closeModal(); openGiveCode(); };
+}
+
+// 地図の帯（ブラウザ版で1回だけ）。出したら true
+export function appBandOnce() {
+  if (NATIVE || S.settings.appBand || S.settings.moved) return false;
+  S.settings.appBand = todayISO(); save();
+  showBand('app', '本めぐりのアプリができました。記録はそのまま移せます', [['くわしく', () => { hideBand('app'); openAppMove(); }]], 'add', true);
+  return true;
+}
+
+// 「アプリ版に移行する」などのボタン（data-appmove）：設定・日記と自分の本屋の「アプリ版のみ」の案内から
+document.addEventListener('click', (e) => {
+  const b = e.target && e.target.closest ? e.target.closest('[data-appmove]') : null;
+  if (!b || NATIVE) return;
+  e.preventDefault(); openAppMove();
+});

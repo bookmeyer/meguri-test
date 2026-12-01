@@ -1,17 +1,17 @@
 // 自分の本屋の画面（v0.39.0）：めぐり帳の「自分の本屋」・開店／看板と名前・場所（地図で選ぶ）・地図のピンとカード・棚・店主の1冊・段が上がったお知らせ（貸した本は 11/26 にやめた）
 // 見せる順（④）：本屋で1冊と出会うまでは「本屋で1冊と出会うと、開店できます」だけ。「開店しませんか」は、はじめて本屋のそばで本を登録したときに出す（card_ui.js の cardDone）
-import { SHOP_PICK_STAGE, SHOP_ROOM_STAGE, SHOP_ROOM_LIGHTS } from './config.js?v=0.39.1';
-import { esc, $, $$, todayISO, emit, fmtDate, fmtMin, hash32, APPX } from './util.js?v=0.39.1';
-import { S, save } from './state.js?v=0.39.1';
-import { BYID, stampInk, shopInk, signSVG, SIGN_N } from './data.js?v=0.39.1';
-import * as MS from './myshop.js?v=0.39.1';
-import { shopArt } from './myshop_art.js?v=0.39.1';
-import { renderCardBox } from './readcard.js?v=0.39.1';
-import * as R from './reading.js?v=0.39.1';
-import { openModal, closeModal, toast, confirmBox, searchBook, scanIsbn, stopScan, switchView, setSub, currentView } from './ui.js?v=0.39.1';
-import { POS } from './position.js?v=0.39.1';
-import * as MAP from './map.js?v=0.39.1';
-import { openCard } from './card_ui.js?v=0.39.1';
+import { SHOP_PICK_STAGE, SHOP_ROOM_STAGE, SHOP_ROOM_LIGHTS } from './config.js?v=0.39.2';
+import { esc, $, $$, todayISO, emit, fmtDate, fmtMin, hash32, APPX } from './util.js?v=0.39.2';
+import { S, save } from './state.js?v=0.39.2';
+import { BYID, stampInk, shopInk, signSVG, SIGN_N } from './data.js?v=0.39.2';
+import * as MS from './myshop.js?v=0.39.2';
+import { shopArt } from './myshop_art.js?v=0.39.2';
+import { renderCardBox } from './readcard.js?v=0.39.2';
+import * as R from './reading.js?v=0.39.2';
+import { openModal, closeModal, toast, confirmBox, searchBook, scanIsbn, stopScan, switchView, setSub, currentView } from './ui.js?v=0.39.2';
+import { POS } from './position.js?v=0.39.2';
+import * as MAP from './map.js?v=0.39.2';
+import { openCard } from './card_ui.js?v=0.39.2';
 
 const artOf = (shop = S.shop) => { const st = MS.stageInfo(shop); const books = (S.cards || []).slice(-4).map((c) => stampInk(BYID.get(c.s) || { i: c.s }).main); return shopArt(shop, st.i, { main: shopInk(shop).main, n: st.n, books, lights: MS.roomLights() }); };
 const openText = (shop = S.shop) => { const d = MS.openDays(shop); return d ? `開店から${d}日` : '今日開店'; };
@@ -22,7 +22,7 @@ export function readHere() {
 }
 // ---------- めぐり帳「自分の本屋」 ----------
 // ブラウザ版の案内（日記と自分の本屋は、いつも「アプリ版のみ」と出す。11/26 ぶっくまさん）
-const WEB_TEASER = () => `<div class="ms-card ms-intro ms-locked"><span class="app-only">アプリ版のみ</span><div class="ms-art">${shopArt({ name: 'あなたの本屋', kind: 'b' }, 3, { main: '#FF6A48' })}</div><h2 class="ms-h">自分の本屋は、アプリ版だけの機能です</h2><p>本めぐりのアプリ（Android・iPhone）では、本屋めぐりで出会った本が並ぶ「自分の本屋」を開けます。出会った本が増えると、ひと箱の本屋から町の本屋、2階建ての本屋へと育ちます。その日の章の下に書く日記も、アプリ版だけです。</p><p class="muted small">いまの記録は、設定の「引き継ぎコード」でアプリに移せます。</p></div>`;
+const WEB_TEASER = () => `<div class="ms-card ms-intro ms-locked"><span class="app-only">アプリ版のみ</span><div class="ms-art">${shopArt({ name: 'あなたの本屋', kind: 'b' }, 3, { main: '#FF6A48' })}</div><h2 class="ms-h">自分の本屋は、アプリ版だけの機能です</h2><p>本めぐりのアプリ（Android・iPhone）では、本屋めぐりで出会った本が並ぶ「自分の本屋」を開けます。出会った本が増えると、ひと箱の本屋から町の本屋、2階建ての本屋へと育ちます。その日の章の下に書く日記も、アプリ版だけです。</p><div class="actions"><button type="button" class="btn primary am-go" data-appmove>アプリ版に移行する</button></div><p class="muted small">いまの記録は、そのままアプリに移せます。</p></div>`; // 12/1 ぶっくまさん「『アプリ版のみ』の機能の部分に『アプリ版に移行する』」（v0.39.2）
 let shelfAll = false;
 export function renderShopTab() {
   const el = $('#myshop'); if (!el) return;
