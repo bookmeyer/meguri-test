@@ -4,12 +4,16 @@
 // 12/1 ぶっくまさん「その案で良いです」＋「『アプリ版のみ』の機能の部分に『アプリ版に移行する』とあればよい」→ 日記と自分の本屋の案内にボタン
 // 記録を移すのは、前からある引き継ぎコード（transfer_ui.js）。アプリで受け取ると、称号「アプリへお引っ越し」と +100ページ（moveReward）
 // アプリ版（NATIVE）では何も出さない
-import { STORE_IOS, STORE_AND } from './config.js?v=0.39.3';
-import { esc, mobileOS, NATIVE, todayISO } from './util.js?v=0.39.3';
-import { S, save } from './state.js?v=0.39.3';
-import { openModal, closeModal } from './ui.js?v=0.39.3';
-import { openGiveCode, MOVE_PG } from './transfer_ui.js?v=0.39.3';
-import { showBand, hideBand } from './start_ui.js?v=0.39.3';
+import { STORE_IOS, STORE_AND } from './config.js?v=0.39.4';
+import { esc, mobileOS, NATIVE, todayISO, isStandalone } from './util.js?v=0.39.4';
+import { S, save } from './state.js?v=0.39.4';
+import { openModal, closeModal } from './ui.js?v=0.39.4';
+import { openGiveCode, MOVE_PG } from './transfer_ui.js?v=0.39.4';
+import { showBand, hideBand } from './start_ui.js?v=0.39.4';
+
+// ホーム画面のアイコンから開いている人（もう「アプリを入れた」と思っている人が多い）には、ひとこと足す（v0.39.3・12/1 ぶっくまさん「『ブラウザ版』ってすでにホーム版の人はわかるの？」→「お願いします」）
+export const HOME_WEB = () => !NATIVE && isStandalone();
+const storeName = () => (mobileOS() === 'ios' ? 'App Store' : mobileOS() === 'android' ? 'Google Play' : 'App Store・Google Play');
 
 // スマホの種類に合わせたストアのボタン（パソコン・わからないときは両方）
 function storeButtons() {
@@ -25,6 +29,7 @@ export function openAppMove() {
   const os = mobileOS();
   const has = Object.keys(S.stamps || {}).length + (S.cards || []).length > 0;
   openModal(`<h2>アプリ版にする</h2>
+    ${HOME_WEB() ? `<p class="am-home">いま開いているホーム画面のアイコンは、ブラウザで動く「ブラウザ版」です。${storeName()}から入れるアプリとは、別のものです。</p>` : ''}
     <p>本めぐりのアプリ（${os === 'ios' ? 'iPhone' : os === 'android' ? 'Android' : 'iPhone・Android'}）ができました。いまの記録は、そのまま移せます。ブラウザ版も、このまま使えます。</p>
     <div class="am-only"><b>アプリ版だけのもの</b><ul class="plain"><li>自分の本屋（出会った本が、棚に並ぶ）</li><li>その日のことを書く日記</li><li>読んでいるあいだの「読書中」の表示（お知らせ・ロック画面）</li></ul></div>
     <ol class="am-steps">
@@ -44,7 +49,7 @@ export function openAppMove() {
 export function appBandOnce() {
   if (NATIVE || S.settings.appBand || S.settings.moved) return false;
   S.settings.appBand = todayISO(); save();
-  showBand('app', '本めぐりのアプリができました。記録はそのまま移せます', [['くわしく', () => { hideBand('app'); openAppMove(); }]], 'add', true);
+  showBand('app', HOME_WEB() ? 'ストアから入れる本めぐりのアプリができました。いまのアイコンは、ブラウザで動く「ブラウザ版」です。記録はそのまま移せます' : '本めぐりのアプリができました。記録はそのまま移せます', [['くわしく', () => { hideBand('app'); openAppMove(); }]], 'add', true);
   return true;
 }
 

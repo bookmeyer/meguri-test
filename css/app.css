@@ -821,3 +821,4 @@ details.chap-pro summary b{font-family:var(--display);font-weight:400}
 .am-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .am-store{text-decoration:none}
 .diary.off .am-go{margin-top:6px}
+.am-home{background:var(--card-2);border-left:4px solid var(--shu-2,#E8573A);padding:6px 10px;border-radius:6px;font-weight:700}

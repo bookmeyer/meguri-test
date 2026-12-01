@@ -1,20 +1,21 @@
 // 設定の画面と、そこから開くもの：見た目・着せ替え・アイコン・ハンドルネーム・参加コード・送るもののお知らせ・記録を守る・Googleマップの★
-import { SKINS, MAP_SKINS, APP_VER, TRIAL_ON, PROFILE_ON, POLICY_VER } from './config.js?v=0.39.3';
-import { openProfile, profileSummary } from './profile_ui.js?v=0.39.3';
-import { openAvatarPicker } from './setup_ui.js?v=0.39.3';
-import { openGiveCode, openTakeCode, moveReward, fromOf } from './transfer_ui.js?v=0.39.3';
-import { homeTip, inAppName } from './start_ui.js?v=0.39.3';
-import { $, esc, fmtDist, icon, $$, mobileOS, isStandalone, emit, todayISO, NATIVE } from './util.js?v=0.39.3';
-import { S, save, parseImport, replace, reset, exportJSON } from './state.js?v=0.39.3';
-import { sfx } from './audio.js?v=0.39.3';
-import { POS } from './position.js?v=0.39.3';
-import { addCustom, STORES, DATA_DATE, rebuild, unhideAll } from './data.js?v=0.39.3';
-import * as MAP from './map.js?v=0.39.3';
-import * as E from './events.js?v=0.39.3';
-import * as GI from './gimport.js?v=0.39.3';
-import { openModal, closeModal, toast, refreshHud, switchView, confirmBox } from './ui.js?v=0.39.3';
-import { applyMapStates, updateNear, updateAreaChip, setTrialUI } from './map_ui.js?v=0.39.3';
-import { openInbox } from './inbox_ui.js?v=0.39.3';
+import { SKINS, MAP_SKINS, APP_VER, TRIAL_ON, PROFILE_ON, POLICY_VER } from './config.js?v=0.39.4';
+import { openProfile, profileSummary } from './profile_ui.js?v=0.39.4';
+import { openAvatarPicker } from './setup_ui.js?v=0.39.4';
+import { openGiveCode, openTakeCode, moveReward, fromOf } from './transfer_ui.js?v=0.39.4';
+import { homeTip, inAppName } from './start_ui.js?v=0.39.4';
+import { HOME_WEB } from './appmove_ui.js?v=0.39.4'; // ホーム画面のアイコンから開いている人への言葉（v0.39.3）
+import { $, esc, fmtDist, icon, $$, mobileOS, isStandalone, emit, todayISO, NATIVE } from './util.js?v=0.39.4';
+import { S, save, parseImport, replace, reset, exportJSON } from './state.js?v=0.39.4';
+import { sfx } from './audio.js?v=0.39.4';
+import { POS } from './position.js?v=0.39.4';
+import { addCustom, STORES, DATA_DATE, rebuild, unhideAll } from './data.js?v=0.39.4';
+import * as MAP from './map.js?v=0.39.4';
+import * as E from './events.js?v=0.39.4';
+import * as GI from './gimport.js?v=0.39.4';
+import { openModal, closeModal, toast, refreshHud, switchView, confirmBox } from './ui.js?v=0.39.4';
+import { applyMapStates, updateNear, updateAreaChip, setTrialUI } from './map_ui.js?v=0.39.4';
+import { openInbox } from './inbox_ui.js?v=0.39.4';
 
 // ---------- Googleマップの★を読み込む ----------
 export function googleHelp() {
@@ -49,7 +50,7 @@ export function renderSettings() {
   const s = S.settings; const hid = Object.keys(S.hidden);
   $('#settings-pane').innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><button class="icon-btn" id="st-back" aria-label="戻る" style="transform:rotate(180deg)">${icon('chevron')}</button><h2 style="margin:0">設定</h2></div>
-    ${NATIVE ? '' : `<div class="setting am-row"><div><div class="l">アプリ版にする</div><div class="s">iPhone・Android のアプリができました。いまの記録を、そのまま移せます。ブラウザ版も、このまま使えます</div></div><button type="button" class="btn primary" data-appmove>くわしく</button></div>`}
+    ${NATIVE ? '' : `<div class="setting am-row"><div><div class="l">アプリ版にする</div><div class="s">${HOME_WEB() ? 'このアイコンはブラウザ版です。ストアから入れるアプリができました。いまの記録を、そのまま移せます' : 'iPhone・Android のアプリができました。いまの記録を、そのまま移せます。ブラウザ版も、このまま使えます'}</div></div><button type="button" class="btn primary" data-appmove>くわしく</button></div>`}
     <div class="setting"><div><div class="l">見た目</div><div class="s">明るい見た目が基本です。「自動」にすると端末の設定に合わせます</div></div><div class="seg3" id="st-theme">${['auto', 'light', 'dark'].map((t) => `<button data-t="${t}" class="${s.theme === t ? 'active' : ''}">${{ auto: '自動', light: '明', dark: '暗' }[t]}</button>`).join('')}</div></div>
     <div class="setting"><div><div class="l">道順（Googleマップ）</div><div class="s">道順を開くときの、はじめの移動手段です。Googleマップの画面で、あとから変えられます</div></div><div class="seg3" id="st-travel">${['transit', 'walking', 'driving'].map((t) => `<button data-t="${t}" class="${(s.travel || 'transit') === t ? 'active' : ''}">${{ transit: '電車・バス', walking: '歩き', driving: '車' }[t]}</button>`).join('')}</div></div>
     <div class="setting stack"><div><div class="l">着せ替え</div><div class="s">画面の色と地図の色を選べます（明るい見た目のとき）。ピンとスタンプの色は変わりません</div>
