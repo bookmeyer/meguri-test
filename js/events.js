@@ -4,11 +4,11 @@
 // 店の情報の報告を送り、運営が直した閉店・名前を受け取る（v0.17.0）
 // 読書と使い方の記録（v0.25.0）：読書の日時・長さ・読んだ場所の種類・移動読書の距離など。本の名前・位置は送らない（queueAct）
 // サーバーに届かないときは、前回読んだ設定で動く。スタンプはいつでも押せる
-// 特典（v0.40.0・サーバー 1.17.0）：特典の番号・対象の本・言葉・期間だけを受け取る（リンクは受け取らない）。対象かどうかはアプリの中で決め、サーバーには何も送らない（gift.js）
-import { EVENTS_API, APP_VER, ACT_SINCE, MEET_SINCE, ATTR_SINCE, VIA_SINCE, COUNT_SINCE } from './config.js?v=0.40.0';
-import { $, emit, prefOf, todayISO, on, openedVia, openedViaOS } from './util.js?v=0.40.0';
-import { S, save } from './state.js?v=0.40.0';
-import { isLib, setFixes } from './data.js?v=0.40.0';
+// 特典（v1.1.0・サーバー 1.17.0）：特典の番号・対象の本・言葉・期間だけを受け取る（リンクは受け取らない）。対象かどうかはアプリの中で決め、サーバーには何も送らない（gift.js）
+import { EVENTS_API, APP_VER, ACT_SINCE, MEET_SINCE, ATTR_SINCE, VIA_SINCE, COUNT_SINCE } from './config.js?v=1.1.0';
+import { $, emit, prefOf, todayISO, on, openedVia, openedViaOS } from './util.js?v=1.1.0';
+import { S, save } from './state.js?v=1.1.0';
+import { isLib, setFixes } from './data.js?v=1.1.0';
 
 export const EV = { list: [], permitted: new Set(), cards: new Set(), gifts: [], ok: false, at: 0 };
 const CACHE_KEY = 'meguri_events_v1';
@@ -32,7 +32,7 @@ function apply(j) {
   applyFixes(j.fixes);
   EV.gifts = cleanGifts(j.gifts);
 }
-// 特典（v0.40.0）：形を確かめてから使う。前のサーバー（1.16 まで）は gifts を返さないので、空のまま
+// 特典（v1.1.0）：形を確かめてから使う。前のサーバー（1.16 まで）は gifts を返さないので、空のまま
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 function cleanGifts(a) {
   if (!Array.isArray(a)) return [];

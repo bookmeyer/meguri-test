@@ -1,18 +1,18 @@
 // 本のカード：本と出会った（バーコード・書名でさがす・名前）→ カードの画面
-import { PG } from './config.js?v=0.40.0';
-import { esc, icon, $, fmtDate, todayISO, emit } from './util.js?v=0.40.0';
-import { S } from './state.js?v=0.40.0';
-import { sfx, haptic } from './audio.js?v=0.40.0';
-import { POS } from './position.js?v=0.40.0';
-import { placeWord, isLib, BYID } from './data.js?v=0.40.0';
-import * as G from './game.js?v=0.40.0';
-import * as E from './events.js?v=0.40.0';
-import { cardImage, shareBlob } from './share.js?v=0.40.0';
-import * as R from './reading.js?v=0.40.0';
-import { openModal, closeModal, searchBook, scanIsbn, stopScan, toast, refreshHud, setSub, switchView, confirmBox } from './ui.js?v=0.40.0';
-import { applyMapStates, openSheet } from './map_ui.js?v=0.40.0';
-import { afterCard } from './myshop_ui.js?v=0.40.0'; // 自分の本屋（v0.39.0）
-import { giftBox } from './gift.js?v=0.40.0'; // 特典を受け取るボタン（v0.40.0）
+import { PG } from './config.js?v=1.1.0';
+import { esc, icon, $, fmtDate, todayISO, emit } from './util.js?v=1.1.0';
+import { S } from './state.js?v=1.1.0';
+import { sfx, haptic } from './audio.js?v=1.1.0';
+import { POS } from './position.js?v=1.1.0';
+import { placeWord, isLib, BYID } from './data.js?v=1.1.0';
+import * as G from './game.js?v=1.1.0';
+import * as E from './events.js?v=1.1.0';
+import { cardImage, shareBlob } from './share.js?v=1.1.0';
+import * as R from './reading.js?v=1.1.0';
+import { openModal, closeModal, searchBook, scanIsbn, stopScan, toast, refreshHud, setSub, switchView, confirmBox } from './ui.js?v=1.1.0';
+import { applyMapStates, openSheet } from './map_ui.js?v=1.1.0';
+import { afterCard } from './myshop_ui.js?v=1.1.0'; // 自分の本屋（v0.39.0）
+import { giftBox } from './gift.js?v=1.1.0'; // 特典を受け取るボタン（v1.1.0）
 
 // ---------- カード ----------
 // カードをシェアする（v0.23.0：カードができた画面からも。テストプレイの声「この書店でこの本を買いました、を共有したい」・ぶっくまさん「シェアしやすい形が良い」）
@@ -32,7 +32,7 @@ export function startCard(st) {
     <div class="actions"><button class="btn primary wide" id="cd-scan">${icon('camera')}本の裏のバーコードを読む</button><button class="btn" id="cd-search">${icon('search')}書名でさがす</button><button class="btn" id="cd-free">名前を自分で書く</button><button class="btn ghost wide" id="cd-cancel">やめる</button></div><div id="cd-area"></div>`);
   $('#cd-cancel').onclick = closeModal; $('#cd-search').onclick = () => searchBook((b) => cardForm(st, b, 'search')); $('#cd-free').onclick = () => cardForm(st, null, 'free'); $('#cd-scan').onclick = () => scanIsbn((b) => cardForm(st, b, 'scan'));
 }
-// how＝カードの作り方（scan＝バーコード・search＝書名でさがす・free＝名前を自分で書く）。特典の「バーコードだけ」に使う（v0.40.0。この端末の中だけ・送らない）
+// how＝カードの作り方（scan＝バーコード・search＝書名でさがす・free＝名前を自分で書く）。特典の「バーコードだけ」に使う（v1.1.0。この端末の中だけ・送らない）
 function cardForm(st, b, how = '') {
   stopScan();
   const has = !!b && !!b.title; const { inStore, total } = G.cardBonus(st);
