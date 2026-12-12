@@ -6,13 +6,13 @@
 //  - された側：ボーナスタイム（7日間。スタンプと本のカードのページが2倍・game.js の boostOn）・最初のスタンプに「旅立ち」の枠
 //  - ふたり押し：同じ店・同じ日にスタンプ（サーバーが次の日から返す）。両方にかくれ称号
 //  - 送るのはポリシー 2026-12-20 に同意した人だけ。送るのは端末の番号と合言葉だけ（店・位置・名前は送らない）
-import { INVITE, INVITE_WORDS, INVITE_SINCE, STORE_IOS, STORE_AND } from './config.js?v=1.2.0-t202612120622';
-import { esc, $, todayISO, NATIVE, icon, mobileOS } from './util.js?v=1.2.0-t202612120622';
-import { S, save } from './state.js?v=1.2.0-t202612120622';
-import { apiBase, deviceId } from './events.js?v=1.2.0-t202612120622';
-import * as G from './game.js?v=1.2.0-t202612120622';
-import { openModal, closeModal, toast, refreshHud } from './ui.js?v=1.2.0-t202612120622';
-import './qr.js?v=1.2.0-t202612120622'; // window.meguriQR（管理画面の qr.js と同じもの）
+import { INVITE, INVITE_WORDS, INVITE_SINCE, STORE_IOS, STORE_AND } from './config.js?v=1.2.0-t202612120623';
+import { esc, $, todayISO, NATIVE, icon, mobileOS } from './util.js?v=1.2.0-t202612120623';
+import { S, save } from './state.js?v=1.2.0-t202612120623';
+import { apiBase, deviceId } from './events.js?v=1.2.0-t202612120623';
+import * as G from './game.js?v=1.2.0-t202612120623';
+import { openModal, closeModal, toast, refreshHud } from './ui.js?v=1.2.0-t202612120623';
+import './qr.js?v=1.2.0-t202612120623'; // window.meguriQR（管理画面の qr.js と同じもの）
 
 const TABI = { id: '-77', name: '旅立ち', frame: { color: '#2BA59B', label: '旅立ち' } }; // 旅立ちの枠（events.js の限定枠のしくみ。id がマイナス＝アプリの中だけ）
 export const canSend = () => String(S.settings.policy || '') >= INVITE_SINCE;
