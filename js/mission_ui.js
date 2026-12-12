@@ -1,21 +1,22 @@
 // ラリー（view-mission）：イベント・今日と今週のお題・推し店
-import { PG, PREFS } from './config.js?v=1.2.0-t202612120840';
-import { esc, icon, $, $$, dist, fmtDist, weekKey, todayISO, fmtDate, prefOf } from './util.js?v=1.2.0-t202612120840';
-import { S } from './state.js?v=1.2.0-t202612120840';
-import { hasPos, POS } from './position.js?v=1.2.0-t202612120840';
-import { BYID, stampSVG, STORES, RALLIES, FEAT } from './data.js?v=1.2.0-t202612120840';
-import * as MAP from './map.js?v=1.2.0-t202612120840';
-import * as G from './game.js?v=1.2.0-t202612120840';
-import * as E from './events.js?v=1.2.0-t202612120840';
-import { switchView, toast, emptyBox, openModal, closeModal } from './ui.js?v=1.2.0-t202612120840';
-import { openSheet } from './map_ui.js?v=1.2.0-t202612120840';
-import { openTitles } from './titles_ui.js?v=1.2.0-t202612120840'; // 称号の一覧（実績を称号にまとめた・v0.34.0）
-import * as SK from './sharekit.js?v=1.2.0-t202612120840'; // シェアの1タップ・名前を隠す・合言葉とリンク（v1.2.0）
+import { PG, PREFS } from './config.js?v=1.2.0-t202612120844';
+import { esc, icon, $, $$, dist, fmtDist, weekKey, todayISO, fmtDate, prefOf } from './util.js?v=1.2.0-t202612120844';
+import { S } from './state.js?v=1.2.0-t202612120844';
+import { hasPos, POS } from './position.js?v=1.2.0-t202612120844';
+import { BYID, stampSVG, STORES, RALLIES, FEAT } from './data.js?v=1.2.0-t202612120844';
+import * as MAP from './map.js?v=1.2.0-t202612120844';
+import * as G from './game.js?v=1.2.0-t202612120844';
+import * as E from './events.js?v=1.2.0-t202612120844';
+import { switchView, toast, emptyBox, openModal, closeModal } from './ui.js?v=1.2.0-t202612120844';
+import { openSheet } from './map_ui.js?v=1.2.0-t202612120844';
+import { openTitles } from './titles_ui.js?v=1.2.0-t202612120844'; // 称号の一覧（実績を称号にまとめた・v0.34.0）
+import * as SK from './sharekit.js?v=1.2.0-t202612120844'; // シェアの1タップ・名前を隠す・合言葉とリンク（v1.2.0）
 
 // ---------- ラリー（view-mission）：今日・今週のお題、推し店、ご当地ラリー、実績 ----------
 // ---------- イベント（ラリーの画面の一番上。設定はサーバーの管理画面から） ----------
 const WD = ['日', '月', '火', '水', '木', '金', '土'];
 const fmtDT = (iso) => { const d = new Date(iso); return `${d.getMonth() + 1}/${d.getDate()}（${WD[d.getDay()]}）${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
+// イベントの「シェア」は開催中だけ（終わったイベントでも押せて「参加中」と出ていた・12/12 ぶっくまさん「なおして」）
 function eventCard(e, kind) {
   const n = E.evCount(e.id), g = e.goal, done = !!(g && n >= g.count);
   const when = kind === 'live' ? `開催中・あと${E.daysLeft(e)}日` : kind === 'soon' ? `はじまるまで あと${E.daysUntil(e)}日` : '終わりました';
@@ -29,7 +30,7 @@ function eventCard(e, kind) {
     ${e.special ? `<div class="evspecial">${stampSVG({ i: 'event-sp-' + e.id, n: e.special.label || '参加店', k: 5 }, true, 58, { ev: e.special })}<span>参加店（${E.EV.permitted.size}店）で押すと、特別な枠${e.special.label ? `「${esc(e.special.label)}」` : ''}になります。地図では札が付いています。</span></div>` : ''}
     ${g ? `<div class="evgoal ${done ? 'done' : ''}"><div class="h"><b>${done ? `記念の称号「${esc(g.title)}」をもらいました` : `${g.count}軒で、記念の称号「${esc(g.title)}」`}</b><span>${Math.min(n, g.count)}/${g.count}軒</span></div><div class="bar"><i style="width:${Math.min(100, Math.round((n / g.count) * 100))}%"></i></div></div>` : ''}
     ${stamps.length ? `<div class="evstamps">${stamps.slice(0, 12).map((s) => `<button class="evst" data-id="${esc(s.i)}" aria-label="${esc(s.n)}">${stampSVG(s, true, 58, { ev: E.frameIn(e.id, s.i) })}</button>`).join('')}${stamps.length > 12 ? `<span class="muted small">ほか${stamps.length - 12}軒</span>` : ''}</div>` : (kind === 'live' ? '<p class="muted small">お試し歩きで押したスタンプには、枠は付きません。</p>' : '')}
-    <div class="actions">${E.narrow(e) && kind !== 'done' ? `<button class="btn" data-evlist="${e.id}">${icon('pin')}参加店の一覧（${STORES.filter((s) => E.isTarget(e, s)).length}店）</button><button class="btn" data-evmap="${e.id}">${icon('map')}地図でいちばん近い店へ</button>` : ''}${kind !== 'soon' ? `<button class="btn" data-evshare="${e.id}">${icon('share')}シェア</button>` : ''}</div>
+    <div class="actions">${E.narrow(e) && kind !== 'done' ? `<button class="btn" data-evlist="${e.id}">${icon('pin')}参加店の一覧（${STORES.filter((s) => E.isTarget(e, s)).length}店）</button><button class="btn" data-evmap="${e.id}">${icon('map')}地図でいちばん近い店へ</button>` : ''}${kind === 'live' ? `<button class="btn" data-evshare="${e.id}">${icon('share')}シェア</button>` : ''}</div>
   </div>`;
 }
 function renderEvents() {

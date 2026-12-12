@@ -1,12 +1,12 @@
 // シェア用の画像（スタンプ・常連度・カード・プレイヤーカード）
-import { prefOf, stars, fmtDate, todayISO } from './util.js?v=1.2.0-t202612120840';
-import { S } from './state.js?v=1.2.0-t202612120840';
-import { stampInk, stampSVG, rarityOf, rarityText, BYID } from './data.js?v=1.2.0-t202612120840';
-import { ensureStampData } from './shops.js?v=1.2.0-t202612120840';
+import { prefOf, stars, fmtDate, todayISO } from './util.js?v=1.2.0-t202612120844';
+import { S } from './state.js?v=1.2.0-t202612120844';
+import { stampInk, stampSVG, rarityOf, rarityText, BYID } from './data.js?v=1.2.0-t202612120844';
+import { ensureStampData } from './shops.js?v=1.2.0-t202612120844';
 const stampPic = async (st, size, opts) => { await ensureStampData(st); return svgToImage(stampSVG(st, true, size, opts)); };
 const HIDE = { nolabel: 1, photo: '' }; // お店の名前を隠す（v1.2.0）：スタンプの名前の帯と、店から届いた写真を出さない // スタンプの写真（v0.26.0）は data URL にしてから描く
-import { snapshotAt } from './map.js?v=1.2.0-t202612120840';
-import { regularInfo } from './game.js?v=1.2.0-t202612120840';
+import { snapshotAt } from './map.js?v=1.2.0-t202612120844';
+import { regularInfo } from './game.js?v=1.2.0-t202612120844';
 
 const PAPER = '#FFF8EA', INK = '#1B1B1B', INK2 = '#5A554D', SHU = '#FF6A48', LINE = '#1B1B1B';
 const DISP = '"Mochiy Pop P One","Zen Maru Gothic","Hiragino Sans",sans-serif', BODY = '"Zen Maru Gothic","Hiragino Sans",sans-serif';
