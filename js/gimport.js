@@ -1,8 +1,8 @@
 // Googleマップの保存リスト（Googleデータエクスポートの CSV・JSON）を読み、本屋と照らし合わせる（v0.12）
-import { dist } from './util.js?v=1.2.0-t202612120607';
-import { S } from './state.js?v=1.2.0-t202612120607';
-import { STORES } from './data.js?v=1.2.0-t202612120607';
-import { center } from './map.js?v=1.2.0-t202612120607';
+import { dist } from './util.js?v=1.2.0-t202612120612';
+import { S } from './state.js?v=1.2.0-t202612120612';
+import { STORES } from './data.js?v=1.2.0-t202612120612';
+import { center } from './map.js?v=1.2.0-t202612120612';
 
 // ---- Googleマップの保存リスト（Googleデータエクスポートのファイル）を読む ----
 function csvRows(text) {
