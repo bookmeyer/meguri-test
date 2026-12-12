@@ -4,11 +4,11 @@
 //  - 出さない：スタンプ・称号の直後／スタンプから1時間以内／店の射程内にいるとき・読書の計測中／ブラウザ版
 //  - ご褒美は付けない・直前に「楽しいですか？」のような質問をはさまない（両ストアの決まり）
 //  - 実際に★の画面が出るかは OS が決める（出ないこともある）。設定の「レビューを書く」はいつでも
-import { REVIEW, REVIEW_URL } from './config.js?v=1.2.0-t202612120632';
-import { NATIVE, mobileOS } from './util.js?v=1.2.0-t202612120632';
-import { S, save } from './state.js?v=1.2.0-t202612120632';
-import { NEAR } from './map_ui.js?v=1.2.0-t202612120632';
-import { on } from './util.js?v=1.2.0-t202612120632';
+import { REVIEW, REVIEW_URL } from './config.js?v=1.2.0-t202612120638';
+import { NATIVE, mobileOS } from './util.js?v=1.2.0-t202612120638';
+import { S, save } from './state.js?v=1.2.0-t202612120638';
+import { NEAR } from './map_ui.js?v=1.2.0-t202612120638';
+import { on } from './util.js?v=1.2.0-t202612120638';
 
 const DAY = 864e5;
 export function reviewReady(now = Date.now()) {
