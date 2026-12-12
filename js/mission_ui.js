@@ -1,16 +1,16 @@
 // ラリー（view-mission）：イベント・今日と今週のお題・推し店
-import { PG, PREFS } from './config.js?v=1.2.0-t202612120908';
-import { esc, icon, $, $$, dist, fmtDist, weekKey, todayISO, fmtDate, prefOf } from './util.js?v=1.2.0-t202612120908';
-import { S } from './state.js?v=1.2.0-t202612120908';
-import { hasPos, POS } from './position.js?v=1.2.0-t202612120908';
-import { BYID, stampSVG, STORES, RALLIES, FEAT } from './data.js?v=1.2.0-t202612120908';
-import * as MAP from './map.js?v=1.2.0-t202612120908';
-import * as G from './game.js?v=1.2.0-t202612120908';
-import * as E from './events.js?v=1.2.0-t202612120908';
-import { switchView, toast, emptyBox, openModal, closeModal } from './ui.js?v=1.2.0-t202612120908';
-import { openSheet } from './map_ui.js?v=1.2.0-t202612120908';
-import { openTitles } from './titles_ui.js?v=1.2.0-t202612120908'; // 称号の一覧（実績を称号にまとめた・v0.34.0）
-import * as SK from './sharekit.js?v=1.2.0-t202612120908'; // シェアの1タップ・名前を隠す・合言葉とリンク（v1.2.0）
+import { PG, PREFS } from './config.js?v=1.2.0-t202612120915';
+import { esc, icon, $, $$, dist, fmtDist, weekKey, todayISO, fmtDate, prefOf } from './util.js?v=1.2.0-t202612120915';
+import { S } from './state.js?v=1.2.0-t202612120915';
+import { hasPos, POS } from './position.js?v=1.2.0-t202612120915';
+import { BYID, stampSVG, STORES, RALLIES, FEAT } from './data.js?v=1.2.0-t202612120915';
+import * as MAP from './map.js?v=1.2.0-t202612120915';
+import * as G from './game.js?v=1.2.0-t202612120915';
+import * as E from './events.js?v=1.2.0-t202612120915';
+import { switchView, toast, emptyBox, openModal, closeModal } from './ui.js?v=1.2.0-t202612120915';
+import { openSheet } from './map_ui.js?v=1.2.0-t202612120915';
+import { openTitles } from './titles_ui.js?v=1.2.0-t202612120915'; // 称号の一覧（実績を称号にまとめた・v0.34.0）
+import * as SK from './sharekit.js?v=1.2.0-t202612120915'; // シェアの1タップ・名前を隠す・合言葉とリンク（v1.2.0）
 
 // ---------- ラリー（view-mission）：今日・今週のお題、推し店、ご当地ラリー、実績 ----------
 // ---------- イベント（ラリーの画面の一番上。設定はサーバーの管理画面から） ----------

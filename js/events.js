@@ -5,10 +5,10 @@
 // 読書と使い方の記録（v0.25.0）：読書の日時・長さ・読んだ場所の種類・移動読書の距離など。本の名前・位置は送らない（queueAct）
 // サーバーに届かないときは、前回読んだ設定で動く。スタンプはいつでも押せる
 // 特典（v1.1.0・サーバー 1.17.0）：特典の番号・対象の本・言葉・期間だけを受け取る（リンクは受け取らない）。対象かどうかはアプリの中で決め、サーバーには何も送らない（gift.js）
-import { EVENTS_API, APP_VER, ACT_SINCE, MEET_SINCE, ATTR_SINCE, VIA_SINCE, COUNT_SINCE, INVITE_SINCE } from './config.js?v=1.2.0-t202612120908';
-import { $, emit, prefOf, todayISO, on, openedVia, openedViaOS } from './util.js?v=1.2.0-t202612120908';
-import { S, save } from './state.js?v=1.2.0-t202612120908';
-import { isLib, setFixes, movePending, rebuild } from './data.js?v=1.2.0-t202612120908';
+import { EVENTS_API, APP_VER, ACT_SINCE, MEET_SINCE, ATTR_SINCE, VIA_SINCE, COUNT_SINCE, INVITE_SINCE } from './config.js?v=1.2.0-t202612120915';
+import { $, emit, prefOf, todayISO, on, openedVia, openedViaOS } from './util.js?v=1.2.0-t202612120915';
+import { S, save } from './state.js?v=1.2.0-t202612120915';
+import { isLib, setFixes, movePending, rebuild } from './data.js?v=1.2.0-t202612120915';
 
 export const EV = { list: [], permitted: new Set(), cards: new Set(), gifts: [], ok: false, at: 0 };
 const CACHE_KEY = 'meguri_events_v1';
@@ -259,7 +259,7 @@ export function queueAct(it) {
 export function countAct(k, id, sub = '') { if (String(S.settings.policy || '') < COUNT_SINCE) return; queueAct(sub ? { k, id, sub } : { k, id }); }
 // その日に開いた（1日1回）。使っている人の数を出すため。中身はない
 // アイコンの種類（v1.2.0・サーバー 1.19.0。12/12 ぶっくまさん「みんなどのアイコンを使ってるか集計したい。人気ないやつを外すため」）
-// 送るのは絵の名前の頭6字か photo（自分の写真）か none（なし）だけ。写真そのものは送らない。1日1回と、替えたとき。ポリシー 2026-12-20 に同意した人だけ
+// 送るのは絵の名前の頭6字か photo（自分の写真）か none（なし）だけ。写真そのものは送らない。1日1回と、替えたとき。ポリシー 2026-12-12 に同意した人だけ
 export const avatarCode = () => (S.settings.avatar ? String(S.settings.avatarKind || 'photo').slice(0, 6) : 'none');
 export function noteAvatar(changed = false) {
   if (!actOk() || String(S.settings.policy || '') < INVITE_SINCE) return;
