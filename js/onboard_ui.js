@@ -1,11 +1,11 @@
 // 最初の案内（はじめて開いたとき）
-import { mobileOS, isStandalone, $, esc, icon, NATIVE } from './util.js?v=1.2.0-t202612120645';
-import { S, save } from './state.js?v=1.2.0-t202612120645';
-import { stampSVG, STORES } from './data.js?v=1.2.0-t202612120645';
-import * as MAP from './map.js?v=1.2.0-t202612120645';
-import { cleanHandle } from './settings_ui.js?v=1.2.0-t202612120645';
-import { TRIAL_ON, POLICY_VER } from './config.js?v=1.2.0-t202612120645';
-import { openTakeCode } from './transfer_ui.js?v=1.2.0-t202612120645';
+import { mobileOS, isStandalone, $, esc, icon, NATIVE } from './util.js?v=1.2.0-t202612120651';
+import { S, save } from './state.js?v=1.2.0-t202612120651';
+import { stampSVG, STORES } from './data.js?v=1.2.0-t202612120651';
+import * as MAP from './map.js?v=1.2.0-t202612120651';
+import { cleanHandle } from './settings_ui.js?v=1.2.0-t202612120651';
+import { TRIAL_ON, POLICY_VER } from './config.js?v=1.2.0-t202612120651';
+import { openTakeCode } from './transfer_ui.js?v=1.2.0-t202612120651';
 
 // ---------- 最初の案内 ----------
 export function showOnboarding(onDone) {

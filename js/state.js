@@ -1,6 +1,6 @@
 // 記録（この端末の中だけ）。版の違いを吸収して読み込み、まとめて書き込む
-import { SKINS, MAP_SKINS, STORAGE_KEY, LEGACY_KEYS, APP_VER, PROFILE_Q, DIARY_MAX } from './config.js?v=1.2.0-t202612120645';
-import { $, emit, debounce, NATIVE } from './util.js?v=1.2.0-t202612120645';
+import { SKINS, MAP_SKINS, STORAGE_KEY, LEGACY_KEYS, APP_VER, PROFILE_Q, DIARY_MAX } from './config.js?v=1.2.0-t202612120651';
+import { $, emit, debounce, NATIVE } from './util.js?v=1.2.0-t202612120651';
 
 export const empty = () => ({
   v: 4, visits: [], cards: [], wants: [], custom: [], stamps: {}, pg: 0, pgDay: {},
@@ -93,6 +93,7 @@ function sanitize(o) {
   s.avatar = typeof s.avatar === 'string' && s.avatar.length < 400000 && AVATAR_RE.test(s.avatar) ? s.avatar : '';
   s.handle = typeof s.handle === 'string' ? s.handle.slice(0, 20) : '';
   if (s.avatarKind != null && !(typeof s.avatarKind === 'string' && /^[a-z]{1,12}$/.test(s.avatarKind))) delete s.avatarKind; // アイコンの種類（v0.21.0）
+  if (s.avDay != null && !isDay(s.avDay)) delete s.avDay; /* アイコンの種類を送った日（v1.2.0） */
   if (s.openDay != null && !isDay(s.openDay)) delete s.openDay; // その日に開いたことを送った日（v0.25.0）
   if (s.moveId != null && !(typeof s.moveId === 'string' && /^[0-9a-f]{64}$/.test(s.moveId))) delete s.moveId; // 引き継ぎコードで移したか（v0.28.0）
   for (const k of ['moveAt', 'moved', 'homeAsk', 'dayN']) if (s[k] != null && !(typeof s[k] === 'number' && Number.isFinite(s[k]))) delete s[k];

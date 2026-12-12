@@ -1,19 +1,19 @@
 // 本のカード：本と出会った（バーコード・書名でさがす・名前）→ カードの画面
-import { PG } from './config.js?v=1.2.0-t202612120645';
-import { esc, icon, $, fmtDate, todayISO, emit } from './util.js?v=1.2.0-t202612120645';
-import { S } from './state.js?v=1.2.0-t202612120645';
-import { sfx, haptic } from './audio.js?v=1.2.0-t202612120645';
-import { POS } from './position.js?v=1.2.0-t202612120645';
-import { placeWord, isLib, BYID } from './data.js?v=1.2.0-t202612120645';
-import * as G from './game.js?v=1.2.0-t202612120645';
-import * as E from './events.js?v=1.2.0-t202612120645';
-import { cardImage, shareBlob } from './share.js?v=1.2.0-t202612120645';
-import { tailText } from './invite.js?v=1.2.0-t202612120645'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
-import * as R from './reading.js?v=1.2.0-t202612120645';
-import { openModal, closeModal, searchBook, scanIsbn, stopScan, toast, refreshHud, setSub, switchView, confirmBox } from './ui.js?v=1.2.0-t202612120645';
-import { applyMapStates, openSheet } from './map_ui.js?v=1.2.0-t202612120645';
-import { afterCard } from './myshop_ui.js?v=1.2.0-t202612120645'; // 自分の本屋（v0.39.0）
-import { giftBox } from './gift.js?v=1.2.0-t202612120645'; // 特典を受け取るボタン（v1.1.0）
+import { PG } from './config.js?v=1.2.0-t202612120651';
+import { esc, icon, $, fmtDate, todayISO, emit } from './util.js?v=1.2.0-t202612120651';
+import { S } from './state.js?v=1.2.0-t202612120651';
+import { sfx, haptic } from './audio.js?v=1.2.0-t202612120651';
+import { POS } from './position.js?v=1.2.0-t202612120651';
+import { placeWord, isLib, BYID } from './data.js?v=1.2.0-t202612120651';
+import * as G from './game.js?v=1.2.0-t202612120651';
+import * as E from './events.js?v=1.2.0-t202612120651';
+import { cardImage, shareBlob } from './share.js?v=1.2.0-t202612120651';
+import { tailText } from './invite.js?v=1.2.0-t202612120651'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
+import * as R from './reading.js?v=1.2.0-t202612120651';
+import { openModal, closeModal, searchBook, scanIsbn, stopScan, toast, refreshHud, setSub, switchView, confirmBox } from './ui.js?v=1.2.0-t202612120651';
+import { applyMapStates, openSheet } from './map_ui.js?v=1.2.0-t202612120651';
+import { afterCard } from './myshop_ui.js?v=1.2.0-t202612120651'; // 自分の本屋（v0.39.0）
+import { giftBox } from './gift.js?v=1.2.0-t202612120651'; // 特典を受け取るボタン（v1.1.0）
 
 // ---------- カード ----------
 // カードをシェアする（v0.23.0：カードができた画面からも。テストプレイの声「この書店でこの本を買いました、を共有したい」・ぶっくまさん「シェアしやすい形が良い」）
