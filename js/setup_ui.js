@@ -2,15 +2,15 @@
 // ぶっくまさん 11/4「ハンドルネームとプロフィール、アイコン設定後にアプリが使えるようにしてほしい。そうしないと入れないはず」
 // → アイコンは絵（12）から選ぶか写真。プロフィールは9問すべて必須（性別だけ「答えない」あり）。もう使っている人も、次に開いたときに（記録はそのまま）
 // ハンドルネームとアイコンは、この端末の中だけ（送らない）。プロフィールは名前以外の答えを統計データとして送る（profile_ui.js・events.js queueProfile）
-import { $, esc, todayISO, icon, NATIVE } from './util.js?v=1.2.0-t202612120902';
-import { S, save } from './state.js?v=1.2.0-t202612120902';
-import * as E from './events.js?v=1.2.0-t202612120902';
-import * as MAP from './map.js?v=1.2.0-t202612120902';
-import { toast, refreshHud, openModal, closeModal } from './ui.js?v=1.2.0-t202612120902';
-import { cleanHandle, makeAvatar } from './settings_ui.js?v=1.2.0-t202612120902';
-import { profileComplete, pointMissing } from './profile_ui.js?v=1.2.0-t202612120902';
-import { showProfileAsk } from './quiz_ui.js?v=1.2.0-t202612120902';
-import * as INV from './invite.js?v=1.2.0-t202612120902'; // 合言葉の入力（v1.2.0・アプリ版だけ）
+import { $, esc, todayISO, icon, NATIVE } from './util.js?v=1.2.0-t202612120904';
+import { S, save } from './state.js?v=1.2.0-t202612120904';
+import * as E from './events.js?v=1.2.0-t202612120904';
+import * as MAP from './map.js?v=1.2.0-t202612120904';
+import { toast, refreshHud, openModal, closeModal } from './ui.js?v=1.2.0-t202612120904';
+import { cleanHandle, makeAvatar } from './settings_ui.js?v=1.2.0-t202612120904';
+import { profileComplete, pointMissing } from './profile_ui.js?v=1.2.0-t202612120904';
+import { showProfileAsk } from './quiz_ui.js?v=1.2.0-t202612120904';
+import * as INV from './invite.js?v=1.2.0-t202612120904'; // 合言葉の入力（v1.2.0・アプリ版だけ）
 
 // ---- アイコンの絵（12）：アプリの見た目と同じ、太い墨のふち・べた塗り。選んだら PNG にして持つ ----
 const ST = 'stroke="#1B1B1B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
