@@ -1,5 +1,5 @@
 // 小さな道具
-import { PREFS } from './config.js?v=1.2.0-t202612120643';
+import { PREFS } from './config.js?v=1.2.0-t202612120645';
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));

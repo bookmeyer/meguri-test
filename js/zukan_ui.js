@@ -1,28 +1,28 @@
 // めぐり帳（view-zukan）：スタンプ・本・物語・月のふり返り・県
-import { pagesForVol, frameOf, PREFS } from './config.js?v=1.2.0-t202612120643';
-import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120643';
-import { S, save } from './state.js?v=1.2.0-t202612120643';
-import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=1.2.0-t202612120643';
-import * as G from './game.js?v=1.2.0-t202612120643';
-import * as E from './events.js?v=1.2.0-t202612120643';
-import { storyImage, shareBlob, bookImage } from './share.js?v=1.2.0-t202612120643';
-import { tailText } from './invite.js?v=1.2.0-t202612120643'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
-import * as J from './journey.js?v=1.2.0-t202612120643';
-import * as R from './reading.js?v=1.2.0-t202612120643';
-import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=1.2.0-t202612120643';
-import { openSheet, startAdd } from './map_ui.js?v=1.2.0-t202612120643';
-import { openCard } from './card_ui.js?v=1.2.0-t202612120643';
-import { renderReading } from './reading_ui.js?v=1.2.0-t202612120643';
-import { nameModal } from './settings_ui.js?v=1.2.0-t202612120643';
-import { profileComplete } from './profile_ui.js?v=1.2.0-t202612120643';
-import { prologueHTML } from './quiz_ui.js?v=1.2.0-t202612120643'; // 物語のプロローグ（v0.33.0）
-import { openTitles } from './titles_ui.js?v=1.2.0-t202612120643'; // 称号の一覧（v0.33.2）
-import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=1.2.0-t202612120643'; // 日記（v0.39.0）
-import { renderCardBox } from './readcard.js?v=1.2.0-t202612120643'; // 読書カード（v0.39.0）
-import { renderShopTab } from './myshop_ui.js?v=1.2.0-t202612120643'; // 自分の本屋（v0.39.0）
-import { monthLineHTML, bindMonthLine, monthButtonHTML, openMonthCard, renderPrefMap } from './cards_ui.js?v=1.2.0-t202612120643'; // 月のふり返り・日本地図のカード（v1.2.0）
-import { prepCode, askHide, hidden } from './sharekit.js?v=1.2.0-t202612120643'; // シェアの前に合言葉を用意（v1.2.0）
-import { openInvite, canSend as invOK, boostInfo } from './invite.js?v=1.2.0-t202612120643'; // 友だちを誘う（v1.2.0）
+import { pagesForVol, frameOf, PREFS } from './config.js?v=1.2.0-t202612120645';
+import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120645';
+import { S, save } from './state.js?v=1.2.0-t202612120645';
+import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=1.2.0-t202612120645';
+import * as G from './game.js?v=1.2.0-t202612120645';
+import * as E from './events.js?v=1.2.0-t202612120645';
+import { storyImage, shareBlob, bookImage } from './share.js?v=1.2.0-t202612120645';
+import { tailText } from './invite.js?v=1.2.0-t202612120645'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
+import * as J from './journey.js?v=1.2.0-t202612120645';
+import * as R from './reading.js?v=1.2.0-t202612120645';
+import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=1.2.0-t202612120645';
+import { openSheet, startAdd } from './map_ui.js?v=1.2.0-t202612120645';
+import { openCard } from './card_ui.js?v=1.2.0-t202612120645';
+import { renderReading } from './reading_ui.js?v=1.2.0-t202612120645';
+import { nameModal } from './settings_ui.js?v=1.2.0-t202612120645';
+import { profileComplete } from './profile_ui.js?v=1.2.0-t202612120645';
+import { prologueHTML } from './quiz_ui.js?v=1.2.0-t202612120645'; // 物語のプロローグ（v0.33.0）
+import { openTitles } from './titles_ui.js?v=1.2.0-t202612120645'; // 称号の一覧（v0.33.2）
+import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=1.2.0-t202612120645'; // 日記（v0.39.0）
+import { renderCardBox } from './readcard.js?v=1.2.0-t202612120645'; // 読書カード（v0.39.0）
+import { renderShopTab } from './myshop_ui.js?v=1.2.0-t202612120645'; // 自分の本屋（v0.39.0）
+import { monthLineHTML, bindMonthLine, monthButtonHTML, openMonthCard, renderPrefMap } from './cards_ui.js?v=1.2.0-t202612120645'; // 月のふり返り・日本地図のカード（v1.2.0）
+import { prepCode, askHide, hidden } from './sharekit.js?v=1.2.0-t202612120645'; // シェアの前に合言葉を用意（v1.2.0）
+import { openInvite, canSend as invOK, boostInfo } from './invite.js?v=1.2.0-t202612120645'; // 友だちを誘う（v1.2.0）
 
 // ---------- 今日の物語 ----------
 function chapterHTML(ch, today = false) {
@@ -123,7 +123,7 @@ export function renderZukan() {
   $('#pf-title').onclick = openTitles; if ($('#pf-titles')) $('#pf-titles').onclick = openTitles; // 称号の一覧ともらい方（v0.33.2）
   if ($('#pf-addstore')) $('#pf-addstore').onclick = () => startAdd(); // 地図にない本屋を知らせる（v0.31.0）
   $('#pf-toggle').onclick = () => { S.settings.pfOpen = !S.settings.pfOpen; save(); renderZukan(); }; // 上の枠は、ふだんはたたんでおく（スタンプを上に。v0.13）
-  $('#pf-share').onclick = () => askHide(async () => { try { await prepCode(); /* 合言葉がまだ無い人も、作ってから画像と文面に入れる（12/12） */ const blob = await bookImage({ level: lv, title, stats: st, avatar: S.settings.avatar, handle: S.settings.handle, hide: hidden() }); /* めぐり帳のシェアはスタンプ帳（12/12 ぶっくまさん 案B） */ const r = await shareBlob(blob, 'honya-stampbook.png', '本めぐり', `${S.settings.handle ? S.settings.handle + '　' : ''}第${lv}巻 ${title} スタンプ${st.stamps} #本めぐり` + tailText()); if (r !== 'cancel') G.noteShare('profile', '', r); if (r !== 'cancel') toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); } catch (e) { toast('画像にできませんでした', 'warn'); } });
+  $('#pf-share').onclick = () => askHide(async () => { try { await prepCode(); /* 合言葉がまだ無い人も、作ってから画像と文面に入れる（12/12） */ const blob = await bookImage({ level: lv, stats: st, avatar: S.settings.avatar, handle: S.settings.handle, hide: hidden() }); /* めぐり帳のシェアはスタンプ帳（12/12 ぶっくまさん 案B） */ const r = await shareBlob(blob, 'honya-stampbook.png', '本めぐり', `${S.settings.handle ? S.settings.handle + '　' : ''}スタンプ帳　${st.stamps}個（第${lv}巻） #本めぐり` + tailText()); if (r !== 'cancel') G.noteShare('profile', '', r); if (r !== 'cancel') toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); } catch (e) { toast('画像にできませんでした', 'warn'); } });
   $$('.segmented button').forEach((b) => b.classList.toggle('active', b.dataset.sub === currentSub));
   $$('.sub[id^="sub-"]').forEach((el) => el.classList.toggle('active', el.id === 'sub-' + currentSub));
   const fr = frameOf(lv); const ids = Object.keys(S.stamps);
