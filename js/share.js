@@ -1,12 +1,12 @@
 // シェア用の画像（スタンプ・常連度・カード・プレイヤーカード）
-import { prefOf, stars, fmtDate, todayISO } from './util.js?v=1.2.0-t202612120623';
-import { S } from './state.js?v=1.2.0-t202612120623';
-import { stampInk, stampSVG, rarityOf, rarityText, BYID } from './data.js?v=1.2.0-t202612120623';
-import { ensureStampData } from './shops.js?v=1.2.0-t202612120623';
+import { prefOf, stars, fmtDate, todayISO } from './util.js?v=1.2.0-t202612120632';
+import { S } from './state.js?v=1.2.0-t202612120632';
+import { stampInk, stampSVG, rarityOf, rarityText, BYID } from './data.js?v=1.2.0-t202612120632';
+import { ensureStampData } from './shops.js?v=1.2.0-t202612120632';
 const stampPic = async (st, size, opts) => { await ensureStampData(st); return svgToImage(stampSVG(st, true, size, opts)); };
 const HIDE = { nolabel: 1, photo: '' }; // お店の名前を隠す（v1.2.0）：スタンプの名前の帯と、店から届いた写真を出さない // スタンプの写真（v0.26.0）は data URL にしてから描く
-import { snapshotAt } from './map.js?v=1.2.0-t202612120623';
-import { regularInfo } from './game.js?v=1.2.0-t202612120623';
+import { snapshotAt } from './map.js?v=1.2.0-t202612120632';
+import { regularInfo } from './game.js?v=1.2.0-t202612120632';
 
 const PAPER = '#FFF8EA', INK = '#1B1B1B', INK2 = '#5A554D', SHU = '#FF6A48', LINE = '#1B1B1B';
 const DISP = '"Mochiy Pop P One","Zen Maru Gothic","Hiragino Sans",sans-serif', BODY = '"Zen Maru Gothic","Hiragino Sans",sans-serif';
@@ -67,8 +67,13 @@ async function hiddenArt(g, W, AH, st, reg, ink, opts) {
   const PC = ['#2F9BFF', '#3FAE6A', '#FF6FA5', SHU];
   P.forEach((p, k) => { if (Math.hypot(p[0] - 210, p[1] - 205) < 170 || p[1] > by - 10) return; const m = [(p[0] + P[(k + 1) % 8][0]) / 2, (p[1] + P[(k + 1) % 8][1]) / 2]; if (k % 2 === 0) pin(m[0], m[1] + 8, 30, PC[(k / 2) % PC.length]); });
   // スタンプ：名前の代わりの帯（12/12 ぶっくまさん「アイコンの中に文字がないから？」＝名前を出したカードは帯の文字がいちばん大きな飾り）
-  const HL = st.t === 'l' ? '今日の図書館' : '今日の本屋さん'; // 帯の文字は A「今日の本屋さん」（12/12 ぶっくまさん。日付の案 B は使わない）
-  try { const im = await stampPic(Object.assign({}, st, { n: HL }), 440, { rank: reg.rank, ev: opts.ev || null, photo: '' }); g.save(); g.translate(cx, cy); g.rotate(-0.06); g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowBlur = 28; g.shadowOffsetY = 8; g.drawImage(im, -220, -220, 440, 440); g.restore(); } catch (e) {}
+  // 帯の文字：「今日、◯つ目の / 本屋」「今日、◯つ目の / 図書館」（12/12 ぶっくまさん。その日に行った同じ種類の場所〈お店で押したもの〉の何番目か。あとからシェアしたときは「この日、」）
+  const isLib = (s) => s && s.t === 'l';
+  const near = S.visits.filter((v) => v.near && !v.trial); const mine = near.filter((v) => v.s === st.i); const lastV = mine[mine.length - 1];
+  const day = lastV ? lastV.d : todayISO(); const upto = lastV ? lastV.t : Infinity;
+  const seen = new Set(); near.filter((v) => v.d === day && v.t <= upto).forEach((v) => { const s2 = BYID.get(v.s); if (s2 && isLib(s2) === isLib(st)) seen.add(v.s); }); seen.add(st.i);
+  const HL = [`${day === todayISO() ? '今日' : 'この日'}、${seen.size}つ目の`, isLib(st) ? '図書館' : '本屋'];
+  try { const im = await stampPic(st, 440, { rank: reg.rank, ev: opts.ev || null, photo: '', lines: HL }); g.save(); g.translate(cx, cy); g.rotate(-0.06); g.shadowColor = 'rgba(0,0,0,.28)'; g.shadowBlur = 28; g.shadowOffsetY = 8; g.drawImage(im, -220, -220, 440, 440); g.restore(); } catch (e) {}
   // 「〇個目」の札
   const n = Object.keys(S.stamps).length;
   g.save(); g.translate(210, 205); g.rotate(-0.14);
