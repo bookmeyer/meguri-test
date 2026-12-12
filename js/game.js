@@ -1,9 +1,9 @@
 // 遊びの仕組み：物語のページと巻・称号・実績・ミッション・ラリー・カード
-import { REGULAR, WALK, volOf, TITLES, TITLES_OLD, ACHIEVEMENTS, PG } from './config.js?v=1.2.0-t202612120801';
-import { queueMeet, queueMeetAttr } from './events.js?v=1.2.0-t202612120801';
-import { todayISO, emit, prefOf, weekKey, weekStartISO, APPX_READ } from './util.js?v=1.2.0-t202612120801';
-import { S, save } from './state.js?v=1.2.0-t202612120801';
-import { BYID, rarityOf, RALLIES, isFeat } from './data.js?v=1.2.0-t202612120801';
+import { REGULAR, WALK, volOf, TITLES, TITLES_OLD, ACHIEVEMENTS, PG } from './config.js?v=1.2.0-t202612120830';
+import { queueMeet, queueMeetAttr } from './events.js?v=1.2.0-t202612120830';
+import { todayISO, emit, prefOf, weekKey, weekStartISO, APPX_READ } from './util.js?v=1.2.0-t202612120830';
+import { S, save } from './state.js?v=1.2.0-t202612120830';
+import { BYID, rarityOf, RALLIES, isFeat } from './data.js?v=1.2.0-t202612120830';
 
 // 今日さいごに、射程内で押したスタンプ（お試し歩きは入れない）。店と店のあいだ・読書のはじまりで使う（v0.16.0）
 export function lastNearVisitToday() { const today = todayISO(); for (let i = S.visits.length - 1; i >= 0; i--) { const v = S.visits[i]; if (v.d !== today) return null; if (v.near && !v.trial) return v; } return null; }
@@ -51,8 +51,8 @@ export function stats() {
   const hashigo = Math.max(0, ...Object.values(byDay).map((x) => x.size));
   const libbook = Object.values(byDay).some((x) => { let l = 0, b = 0; x.forEach((id) => { const s = BYID.get(id); if (s) { if (s.t === 'l') l = 1; else b = 1; } }); return l && b; }) ? 1 : 0;
   const early = real.some((v) => v.t && new Date(v.t).getHours() < 8) ? 1 : 0;
-  const inv = S.invite || {}; const invites = Math.max(0, Math.floor(inv.total || 0)), pair = inv.pair ? 1 : 0; // 招待（v1.2.0）：成立した人数・ふたり押し（サーバーから）
-  return { invites, pair, moved, mapfix, mapadd, mapall: mapfix + mapadd, stamps: ids.length, stores: visited.size, cards: S.cards.length, prefs: prefs.size, used, rare, featTotal, feat: featTotal, regMax, regulars, look, pages: pagesTotal(), libs: sts.filter((s) => s.t === 'l').length, rally: Object.keys(S.rallyDone).length, share: S.shareCount || 0, streak: streakWeeks(),
+  const inv = S.invite || {}; const invites = Math.max(0, Math.floor(inv.total || 0)); // 招待（v1.2.0）：成立した人数（サーバーから）。ふたり押しは 12/12 にやめた
+  return { invites, moved, mapfix, mapadd, mapall: mapfix + mapadd, stamps: ids.length, stores: visited.size, cards: S.cards.length, prefs: prefs.size, used, rare, featTotal, feat: featTotal, regMax, regulars, look, pages: pagesTotal(), libs: sts.filter((s) => s.t === 'l').length, rally: Object.keys(S.rallyDone).length, share: S.shareCount || 0, streak: streakWeeks(),
     reads: rs.length, readDays, readMin: rs.reduce((a, r) => a + (r.min || 0), 0), moveReads: rs.filter((r) => r.pl && r.pl.k === 'move').length, done: books.filter((b) => b && b.done).length, sato: books.filter((b) => b && b.sato).length, hashigo, libbook, early };
 }
 export function streakWeeks() {

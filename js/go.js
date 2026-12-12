@@ -4,8 +4,8 @@
 // ・Android：Google Play へ自動で（合言葉はストアの印 referrer=i=… でアプリに渡る。説明には書かない）。飛べなかったときはボタン
 // ・パソコン：両方のストアのボタンと、このページの QR
 // 運営には何も送らない（このページは数えない）
-import { INVITE_WORDS, STORE_IOS, STORE_AND } from './config.js?v=1.2.0-t202612120801';
-import './qr.js?v=1.2.0-t202612120801';
+import { INVITE_WORDS, STORE_IOS, STORE_AND } from './config.js?v=1.2.0-t202612120830';
+import './qr.js?v=1.2.0-t202612120830';
 
 const $ = (id) => document.getElementById(id);
 const p = new URLSearchParams(location.search).get('i') || '';
@@ -27,7 +27,7 @@ async function copy() {
 
 if (code) {
   $('code').textContent = code;
-  $('ak').hidden = false; $('bonus').hidden = false; $('st2').hidden = false; $('futari').hidden = false;
+  $('ak').hidden = false; $('bonus').hidden = false; $('st2').hidden = false;
   $('copy').addEventListener('click', async () => toast((await copy()) ? 'コピーしました' : '長押しでコピーしてください'));
 } else {
   // 合言葉なしで開いたとき：ふつうのはじめかた

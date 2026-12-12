@@ -1,12 +1,12 @@
 // 称号の一覧と、もらい方（v0.33.2）
 // 11/21 ぶっくまさん「称号の意味やどんな種類があるのかわからないという声がありました」
 // めぐり帳の「称号「○○」」と、称号の並びの「称号の一覧」から開く。種類ごとに、もらったもの・まだのもの（あといくつ）を全部見せる
-import { esc, APPX_READ } from './util.js?v=1.2.0-t202612120801';
-import { S } from './state.js?v=1.2.0-t202612120801';
-import * as G from './game.js?v=1.2.0-t202612120801';
-import { openModal, closeModal } from './ui.js?v=1.2.0-t202612120801';
-import { openTitleCard } from './cards_ui.js?v=1.2.0-t202612120801'; // もらった称号はいつでもカードに（v1.2.0）
-import { openInvite } from './invite.js?v=1.2.0-t202612120801';
+import { esc, APPX_READ } from './util.js?v=1.2.0-t202612120830';
+import { S } from './state.js?v=1.2.0-t202612120830';
+import * as G from './game.js?v=1.2.0-t202612120830';
+import { openModal, closeModal } from './ui.js?v=1.2.0-t202612120830';
+import { openTitleCard } from './cards_ui.js?v=1.2.0-t202612120830'; // もらった称号はいつでもカードに（v1.2.0）
+import { openInvite } from './invite.js?v=1.2.0-t202612120830';
 
 // 種類（kind）ごとのまとまり。unit：「あと○○」の単位
 const GROUPS = [
@@ -21,7 +21,7 @@ const GROUPS = [
   { kinds: ['mapfix', 'mapadd', 'mapall'], h: 'みんなの地図をよくする', how: '閉店・名前のまちがい・地図にない本屋を知らせて、運営が直すともらえます', unit: '店' },
   { kinds: ['invites'], h: '友だちを誘う', how: 'あなたの合言葉で始めた人が、最初のスタンプを押すと1人です（設定・めぐり帳の「友だちを誘う」から）', unit: '人', invite: 1 },
   { kinds: ['look', 'rally', 'share'], h: 'そのほか', how: '本屋のページを見たり、ご当地ラリーをめぐったり、シェアしたりすると、もらえます', unit: { look: '店', rally: 'つ', share: '回' } },
-  { kinds: ['early', 'hashigo', 'libbook', 'pair'], h: 'かくれ称号', how: 'もらうまで、名前も条件もひみつです', unit: '', hidden: 1 },
+  { kinds: ['early', 'hashigo', 'libbook'], h: 'かくれ称号', how: 'もらうまで、名前も条件もひみつです', unit: '', hidden: 1 },
 ];
 
 export function openTitles() {
