@@ -4,16 +4,18 @@
 //  - 時刻は入れない。書店員さんの1冊の書名は、カードにも文面にも入れない
 //  - 合言葉がまだ無い・サーバーにつながらないときは、合言葉とリンクを抜いた文面で動く（保険）
 //  - シェアのボタンが押された数だけ、サーバーに匿名で1つ数える（カードの種類だけ・invite.js の countShare）
-import { esc, $, $$, icon } from './util.js?v=1.2.0-t202612120833';
-import { S, save } from './state.js?v=1.2.0-t202612120833';
-import { openModal, closeModal, toast } from './ui.js?v=1.2.0-t202612120833';
-import * as INV from './invite.js?v=1.2.0-t202612120833';
-import { shareBlob } from './share.js?v=1.2.0-t202612120833';
-import * as G from './game.js?v=1.2.0-t202612120833';
+import { esc, $, $$, icon } from './util.js?v=1.2.0-t202612120840';
+import { S, save } from './state.js?v=1.2.0-t202612120840';
+import { openModal, closeModal, toast } from './ui.js?v=1.2.0-t202612120840';
+import * as INV from './invite.js?v=1.2.0-t202612120840';
+import { shareBlob } from './share.js?v=1.2.0-t202612120840';
+import * as G from './game.js?v=1.2.0-t202612120840';
 
 export const hidden = () => S.settings.hideShop === 1;
 // 店の名前（隠すときは「今日の本屋さん」「今日の図書館」）
 export const placeName = (st) => (hidden() ? (st && st.t === 'l' ? '今日の図書館' : '今日の本屋さん') : (st && st.n) || '');
+// 前の日に出会った店（本のカード・1冊の旅）を隠すときは「ある本屋さん」「ある図書館」（12/12 ぶっくまさん「きかせます」）
+export const someName = (st) => (st && st.t === 'l' ? 'ある図書館' : 'ある本屋さん');
 // はじめての1回だけ、出すか隠すかを選ぶ（既定なし）。そのあとは前の選択を覚える
 export function askHide(then) {
   if (S.settings.hideShop === 0 || S.settings.hideShop === 1) { then(); return; }

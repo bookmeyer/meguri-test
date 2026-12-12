@@ -1,29 +1,32 @@
 // 本のカード：本と出会った（バーコード・書名でさがす・名前）→ カードの画面
-import { PG } from './config.js?v=1.2.0-t202612120833';
-import { esc, icon, $, fmtDate, todayISO, emit } from './util.js?v=1.2.0-t202612120833';
-import { S } from './state.js?v=1.2.0-t202612120833';
-import { sfx, haptic } from './audio.js?v=1.2.0-t202612120833';
-import { POS } from './position.js?v=1.2.0-t202612120833';
-import { placeWord, isLib, BYID } from './data.js?v=1.2.0-t202612120833';
-import * as G from './game.js?v=1.2.0-t202612120833';
-import * as E from './events.js?v=1.2.0-t202612120833';
-import { cardImage, shareBlob } from './share.js?v=1.2.0-t202612120833';
-import { tailText, countShare } from './invite.js?v=1.2.0-t202612120833'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
-import * as R from './reading.js?v=1.2.0-t202612120833';
-import { openModal, closeModal, searchBook, scanIsbn, stopScan, toast, refreshHud, setSub, switchView, confirmBox } from './ui.js?v=1.2.0-t202612120833';
-import { applyMapStates, openSheet } from './map_ui.js?v=1.2.0-t202612120833';
-import { afterCard } from './myshop_ui.js?v=1.2.0-t202612120833'; // 自分の本屋（v0.39.0）
-import { giftBox } from './gift.js?v=1.2.0-t202612120833'; // 特典を受け取るボタン（v1.1.0）
+import { PG } from './config.js?v=1.2.0-t202612120840';
+import { esc, icon, $, fmtDate, todayISO, emit } from './util.js?v=1.2.0-t202612120840';
+import { S } from './state.js?v=1.2.0-t202612120840';
+import { sfx, haptic } from './audio.js?v=1.2.0-t202612120840';
+import { POS } from './position.js?v=1.2.0-t202612120840';
+import { placeWord, isLib, BYID } from './data.js?v=1.2.0-t202612120840';
+import * as G from './game.js?v=1.2.0-t202612120840';
+import * as E from './events.js?v=1.2.0-t202612120840';
+import { cardImage, shareBlob } from './share.js?v=1.2.0-t202612120840';
+import { tailText, countShare } from './invite.js?v=1.2.0-t202612120840'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
+import * as R from './reading.js?v=1.2.0-t202612120840';
+import { openModal, closeModal, searchBook, scanIsbn, stopScan, toast, refreshHud, setSub, switchView, confirmBox } from './ui.js?v=1.2.0-t202612120840';
+import { applyMapStates, openSheet } from './map_ui.js?v=1.2.0-t202612120840';
+import { afterCard } from './myshop_ui.js?v=1.2.0-t202612120840'; // 自分の本屋（v0.39.0）
+import { giftBox } from './gift.js?v=1.2.0-t202612120840'; // 特典を受け取るボタン（v1.1.0）
+import * as SK from './sharekit.js?v=1.2.0-t202612120840'; // シェアの1タップ・名前を隠す・合言葉とリンク（v1.2.0）
 
 // ---------- カード ----------
 // カードをシェアする（v0.23.0：カードができた画面からも。テストプレイの声「この書店でこの本を買いました、を共有したい」・ぶっくまさん「シェアしやすい形が良い」）
 // イベントの店で出会った本は、イベントのハッシュタグも入れる（スタンプのシェアと同じ）。アプリのURLは、まだ入れない（決まった方だけに見せている時期）
-async function shareCard(c, out) {
+// 「お店の名前を隠す」を効かせる（はじめての人は先に選ぶ。隠すと「ある本屋さん」・12/12 ぶっくまさん「きかせます」）
+function shareCard(c, out) { SK.askHide(() => shareCardNow(c, out)); }
+async function shareCardNow(c, out) {
   try {
-    const st = BYID.get(c.s), fr = E.storeFrame(c.s); // スタンプを押したイベント＋いま開催中で、この店が対象のイベント
+    await SK.prepCode(); const st = BYID.get(c.s), fr = E.storeFrame(c.s), sn = SK.hidden() ? SK.someName(st) : c.sn; // スタンプを押したイベント＋いま開催中で、この店が対象のイベント
     const evTags = st ? E.liveEvents().filter((e) => E.isTarget(e, st)).map((e) => e.hashtag || '') : [];
     const tags = [...new Set(['#本めぐり', ...[(fr && fr.hashtag) || '', ...evTags].join(' ').split(/\s+/).filter(Boolean)])].join(' ');
-    const blob = await cardImage(c, { tags }); countShare('card'); /* シェアのボタンが押された回数（v1.2.0。12/12 見直しで、ここだけ数えていなかったのを足した） */ const r = await shareBlob(blob, `card-${c.d}.png`, c.title, `${c.sn}で『${c.title}』と出会った ${tags}` + tailText());
+    const blob = await cardImage(c, { tags, sn }); countShare('card'); /* シェアのボタンが押された回数（v1.2.0。12/12 見直しで、ここだけ数えていなかったのを足した） */ const r = await shareBlob(blob, `card-${c.d}.png`, c.title, `${sn}で『${c.title}』と出会った ${tags}` + tailText());
     if (r !== 'cancel') { G.noteShare('card', c.s, r); toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); }
   } catch (e) { if (out) out.innerHTML = '<p class="muted small">画像にできませんでした（表紙の画像が外部のため、ブラウザが書き出しを止めることがあります）。</p>'; }
 }

@@ -2,18 +2,19 @@
 // 地図の大きなボタン「ここから読む」で時間を計りはじめ（本も読みかたも選ばない）、読み終えたら「しおりをはさむ」で止める（v0.14.4・名前は v0.24.0）。読んだ時間だけページが増える
 // v0.24.0（ぶっくまさん 11/18。mekuru との違いは「どこで」）：1km以上動いて読んだ記録は「移動読書」。しおりをはさんだあとは「どこで」を大きく。読み終えたら「1冊の旅」
 // アプリは閉じてよい（時刻で計る）。読んでいる本は、読書中のボタンを押したときに、えらびたい人だけえらぶ
-import { esc, icon, $, $$, fmtDate, fmtMin, fmtDist, todayISO, emit, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120833';
-import { READ } from './config.js?v=1.2.0-t202612120833';
-import { S, save } from './state.js?v=1.2.0-t202612120833';
-import { POS } from './position.js?v=1.2.0-t202612120833';
-import * as R from './reading.js?v=1.2.0-t202612120833';
-import { closeModal, toast, openModal, stopScan, scanIsbn, searchBook, confirmBox, dirLink, currentView } from './ui.js?v=1.2.0-t202612120833';
-import { BYID } from './data.js?v=1.2.0-t202612120833';
-import { tabiImage, shareBlob } from './share.js?v=1.2.0-t202612120833';
-import { tailText, countShare } from './invite.js?v=1.2.0-t202612120833'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
-import { noteShare } from './game.js?v=1.2.0-t202612120833';
-import { queueAct } from './events.js?v=1.2.0-t202612120833';
-import * as RC from './readcard.js?v=1.2.0-t202612120833';
+import { esc, icon, $, $$, fmtDate, fmtMin, fmtDist, todayISO, emit, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120840';
+import { READ } from './config.js?v=1.2.0-t202612120840';
+import { S, save } from './state.js?v=1.2.0-t202612120840';
+import { POS } from './position.js?v=1.2.0-t202612120840';
+import * as R from './reading.js?v=1.2.0-t202612120840';
+import { closeModal, toast, openModal, stopScan, scanIsbn, searchBook, confirmBox, dirLink, currentView } from './ui.js?v=1.2.0-t202612120840';
+import { BYID } from './data.js?v=1.2.0-t202612120840';
+import { tabiImage, shareBlob } from './share.js?v=1.2.0-t202612120840';
+import { tailText, countShare } from './invite.js?v=1.2.0-t202612120840'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
+import { noteShare } from './game.js?v=1.2.0-t202612120840';
+import { queueAct } from './events.js?v=1.2.0-t202612120840';
+import * as RC from './readcard.js?v=1.2.0-t202612120840';
+import * as SK from './sharekit.js?v=1.2.0-t202612120840'; // シェアの1タップ・名前を隠す・合言葉とリンク（v1.2.0）
 
 const cover = (b) => `<div class="rcover">${b.cover ? `<img src="${esc(b.cover)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : icon('book')}</div>`;
 const hm = (t) => { const d = new Date(t); return `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; };
@@ -254,10 +255,12 @@ export function openTabi(id, { just = null } = {}) {
   if ($('#tb-map')) $('#tb-map').onclick = () => { closeModal(); emit('fit-reads', t.pts); };
 }
 // シェアの1枚：地図は入れない（場所は端末の中だけ）。文は「『○○』を読み終えた。○○書店で出会って12日、移動読書5回 #本めぐり」
-async function shareTabi(t, st) {
+// 「お店の名前を隠す」を効かせる（はじめての人は先に選ぶ。隠すと「ある本屋さん」・12/12 ぶっくまさん「きかせます」）
+function shareTabi(t, st) { SK.askHide(() => shareTabiNow(t, st)); }
+async function shareTabiNow(t, st) {
   try {
-    const b = t.b; const blob = await tabiImage(t, st);
-    const text = `『${b.title}』を${b.done ? '読み終えた' : '読んでいる'}。${b.sn ? `${b.sn}で出会って${t.days > 0 ? `${t.days}日` : 'その日'}、` : ''}${t.move ? `移動読書${t.move}回` : `読書${t.n}回`} #本めぐり` + tailText();
+    await SK.prepCode(); const b = t.b, hide = SK.hidden(), sn = b.sn ? (hide ? SK.someName(st) : b.sn) : ''; const blob = await tabiImage(t, st, { hide, sn });
+    const text = `『${b.title}』を${b.done ? '読み終えた' : '読んでいる'}。${sn ? `${sn}で出会って${t.days > 0 ? `${t.days}日` : 'その日'}、` : ''}${t.move ? `移動読書${t.move}回` : `読書${t.n}回`} #本めぐり` + tailText();
     countShare('tabi'); /* シェアのボタンが押された回数（v1.2.0。12/12 見直しで、ここだけ数えていなかったのを足した） */
     const r = await shareBlob(blob, `tabi-${b.id}.png`, `${b.title}　1冊の旅`, text);
     if (r !== 'cancel') { noteShare('tabi', b.s || '', r); queueAct({ k: 'tabi', sub: 'share', id: 'u' + Date.now() }); toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); }
