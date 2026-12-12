@@ -1,28 +1,28 @@
 // めぐり帳（view-zukan）：スタンプ・本・物語・月のふり返り・県
-import { pagesForVol, frameOf, PREFS } from './config.js?v=1.2.0-t202612120605';
-import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120605';
-import { S, save } from './state.js?v=1.2.0-t202612120605';
-import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=1.2.0-t202612120605';
-import * as G from './game.js?v=1.2.0-t202612120605';
-import * as E from './events.js?v=1.2.0-t202612120605';
-import { storyImage, shareBlob, profileImage } from './share.js?v=1.2.0-t202612120605';
-import { tailText } from './invite.js?v=1.2.0-t202612120605'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
-import * as J from './journey.js?v=1.2.0-t202612120605';
-import * as R from './reading.js?v=1.2.0-t202612120605';
-import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=1.2.0-t202612120605';
-import { openSheet, startAdd } from './map_ui.js?v=1.2.0-t202612120605';
-import { openCard } from './card_ui.js?v=1.2.0-t202612120605';
-import { renderReading } from './reading_ui.js?v=1.2.0-t202612120605';
-import { nameModal } from './settings_ui.js?v=1.2.0-t202612120605';
-import { profileComplete } from './profile_ui.js?v=1.2.0-t202612120605';
-import { prologueHTML } from './quiz_ui.js?v=1.2.0-t202612120605'; // 物語のプロローグ（v0.33.0）
-import { openTitles } from './titles_ui.js?v=1.2.0-t202612120605'; // 称号の一覧（v0.33.2）
-import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=1.2.0-t202612120605'; // 日記（v0.39.0）
-import { renderCardBox } from './readcard.js?v=1.2.0-t202612120605'; // 読書カード（v0.39.0）
-import { renderShopTab } from './myshop_ui.js?v=1.2.0-t202612120605'; // 自分の本屋（v0.39.0）
-import { monthLineHTML, bindMonthLine, monthButtonHTML, openMonthCard, renderPrefMap } from './cards_ui.js?v=1.2.0-t202612120605'; // 月のふり返り・日本地図のカード（v1.2.0）
-import { prepCode } from './sharekit.js?v=1.2.0-t202612120605'; // シェアの前に合言葉を用意（v1.2.0）
-import { openInvite, canSend as invOK, boostInfo } from './invite.js?v=1.2.0-t202612120605'; // 友だちを誘う（v1.2.0）
+import { pagesForVol, frameOf, PREFS } from './config.js?v=1.2.0-t202612120607';
+import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120607';
+import { S, save } from './state.js?v=1.2.0-t202612120607';
+import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=1.2.0-t202612120607';
+import * as G from './game.js?v=1.2.0-t202612120607';
+import * as E from './events.js?v=1.2.0-t202612120607';
+import { storyImage, shareBlob, profileImage } from './share.js?v=1.2.0-t202612120607';
+import { tailText } from './invite.js?v=1.2.0-t202612120607'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
+import * as J from './journey.js?v=1.2.0-t202612120607';
+import * as R from './reading.js?v=1.2.0-t202612120607';
+import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=1.2.0-t202612120607';
+import { openSheet, startAdd } from './map_ui.js?v=1.2.0-t202612120607';
+import { openCard } from './card_ui.js?v=1.2.0-t202612120607';
+import { renderReading } from './reading_ui.js?v=1.2.0-t202612120607';
+import { nameModal } from './settings_ui.js?v=1.2.0-t202612120607';
+import { profileComplete } from './profile_ui.js?v=1.2.0-t202612120607';
+import { prologueHTML } from './quiz_ui.js?v=1.2.0-t202612120607'; // 物語のプロローグ（v0.33.0）
+import { openTitles } from './titles_ui.js?v=1.2.0-t202612120607'; // 称号の一覧（v0.33.2）
+import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=1.2.0-t202612120607'; // 日記（v0.39.0）
+import { renderCardBox } from './readcard.js?v=1.2.0-t202612120607'; // 読書カード（v0.39.0）
+import { renderShopTab } from './myshop_ui.js?v=1.2.0-t202612120607'; // 自分の本屋（v0.39.0）
+import { monthLineHTML, bindMonthLine, monthButtonHTML, openMonthCard, renderPrefMap } from './cards_ui.js?v=1.2.0-t202612120607'; // 月のふり返り・日本地図のカード（v1.2.0）
+import { prepCode } from './sharekit.js?v=1.2.0-t202612120607'; // シェアの前に合言葉を用意（v1.2.0）
+import { openInvite, canSend as invOK, boostInfo } from './invite.js?v=1.2.0-t202612120607'; // 友だちを誘う（v1.2.0）
 
 // ---------- 今日の物語 ----------
 function chapterHTML(ch, today = false) {
@@ -111,11 +111,11 @@ export function renderMonth() {
 // ---------- めぐり帳（view-zukan） ----------
 export function renderZukan() {
   const st = G.stats(); const lv = G.volume(); const pgs = G.storyPages(); const title = G.currentTitle();
-  $('#profile').innerHTML = `<div class="ph">${S.settings.avatar ? `<img class="avatar big" src="${esc(S.settings.avatar)}" alt="">` : ''}<div class="lvbig"><small>第</small>${lv}<small>巻</small></div><div style="min-width:0"><div class="tt">${S.settings.handle ? `${esc(S.settings.handle)}<button class="icon-btn sm" id="pf-name" aria-label="名前を変える">${icon('pen')}</button>` : `<button class="linkish" id="pf-name">${icon('pen')}名前を付ける</button>`}</div><button type="button" class="t linkish ti-open" id="pf-title">称号「${esc(title || '本屋あるき見習い')}」 ›</button><div class="t">📖 ${pgs}ページ（あと${pagesForVol(lv + 1) - pgs}ページで第${lv + 1}巻）${st.streak ? `　🔥 ${st.streak}週連続` : ''}<br>うち歩いて ${st.pages}ページ</div></div><button class="btn" id="pf-share" style="margin-left:auto">${icon('share')}</button></div>
+  $('#profile').innerHTML = `<div class="ph">${S.settings.avatar ? `<img class="avatar big" src="${esc(S.settings.avatar)}" alt="">` : ''}<div class="lvbig"><small>第</small>${lv}<small>巻</small></div><div style="min-width:0"><div class="tt">${S.settings.handle ? `${esc(S.settings.handle)}<button class="icon-btn sm" id="pf-name" aria-label="名前を変える">${icon('pen')}</button>` : `<button class="linkish" id="pf-name">${icon('pen')}名前を付ける</button>`}</div><button type="button" class="t linkish ti-open" id="pf-title">称号「${esc(title || '本屋あるき見習い')}」 ›</button><div class="t">📖 ${pgs}ページ（あと${pagesForVol(lv + 1) - pgs}ページで第${lv + 1}巻）${st.streak ? `　🔥 ${st.streak}週連続` : ''}<br>うち歩いて ${st.pages}ページ</div></div><div class="pf-side"><button class="btn" id="pf-share" aria-label="シェア">${icon('share')}</button>${invOK() ? '<button type="button" class="btn small pf-inv" id="pf-invite">友だちを<br>誘う</button>' : ''}</div></div>
     ${S.settings.pfOpen ? `<div class="stats">${[['スタンプ', st.stamps], ['行きつけ', st.regulars], ['カード', st.cards], ['県', `${st.prefs}/47`]].map(([l, n]) => `<div class="s"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('')}</div>
     <div class="mapcredit">${icon('flag')}<span>あなたが直した店 <b>${st.mapall}</b>店${st.mapall ? '' : '（店の情報のまちがいを見つけて教えると、直ったときに +100ページと称号）'}</span><button type="button" class="btn small" id="pf-addstore">本屋を知らせる</button></div>
     <div class="titles">${(() => { const all = G.titles(); const got = all.filter((t) => t.ok); const next = all.filter((t) => !t.ok && !t.hidden).slice(0, 3); /* かくれ称号は出さない（v0.34.0） */ const rest = all.length - got.length - next.length; return [...got.map((t) => t.name), ...(S.evTitles || []).map((t) => t.name)].map((n) => `<span class="t">🏅 ${esc(n)}</span>`).join('') + next.map((t) => `<span class="t off" title="${esc(t.need)}">${esc(t.name)}（${esc(t.need)}）</span>`).join('') + (rest > 0 ? `<span class="t off">ほか${rest}</span>` : ''); })()}<button type="button" class="btn small" id="pf-titles">称号の一覧ともらい方</button></div>` :`<div class="pf-sum">スタンプ ${st.stamps}・行きつけ ${st.regulars}・カード ${st.cards}・県 ${st.prefs}/47</div>`}
-    <button class="linkish pf-toggle" id="pf-toggle">${S.settings.pfOpen ? 'たたむ' : '称号とくわしい数字を見る'}</button>${invOK() ? '<button class="linkish pf-toggle" id="pf-invite">友だちを誘う ›</button>' : ''}`;
+    <button class="linkish pf-toggle" id="pf-toggle">${S.settings.pfOpen ? 'たたむ' : '称号とくわしい数字を見る'}</button>`;
   const bi = boostInfo(); if (bi) $('#profile').insertAdjacentHTML('afterbegin', `<div class="boost-line">🎁 <b>ボーナスタイム中</b>　${esc(bi.left)}（${bi.until}まで）・スタンプと本のカードのページが2倍</div>`); // v1.2.0
   $('#profile').insertAdjacentHTML('afterbegin', monthLineHTML()); bindMonthLine($('#profile')); // 毎月1日だけ「◯月のふり返りができました」（v1.2.0）
   if ($('#pf-invite')) $('#pf-invite').onclick = () => openInvite();
