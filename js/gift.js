@@ -5,10 +5,10 @@
 //  - 始まりの日より前に作ったカードには出さない。「バーコードだけ」の特典は、バーコードで作ったカードだけ
 //  - 対象かどうかは、この端末の中だけで決める。サーバーには何も送らない（ボタンは運営のページ go.php を開くだけ。リンクはアプリに入れない）
 //  - 音・振動・赤い光は使わない（本めぐりは静かに）
-import { esc, todayISO } from './util.js?v=1.2.0-t202612120614';
-import { S } from './state.js?v=1.2.0-t202612120614';
-import { BYID, isLib } from './data.js?v=1.2.0-t202612120614';
-import { EV, giftURL, isbn13 } from './events.js?v=1.2.0-t202612120614';
+import { esc, todayISO } from './util.js?v=1.2.0-t202612120622';
+import { S } from './state.js?v=1.2.0-t202612120622';
+import { BYID, isLib } from './data.js?v=1.2.0-t202612120622';
+import { EV, giftURL, isbn13 } from './events.js?v=1.2.0-t202612120622';
 
 const bookstoreCard = (c) => {
   const id = String((c && c.s) || '');
