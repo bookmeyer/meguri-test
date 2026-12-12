@@ -1,28 +1,28 @@
 // めぐり帳（view-zukan）：スタンプ・本・物語・月のふり返り・県
-import { pagesForVol, frameOf, PREFS } from './config.js?v=1.2.0-t202612120830';
-import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120830';
-import { S, save } from './state.js?v=1.2.0-t202612120830';
-import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=1.2.0-t202612120830';
-import * as G from './game.js?v=1.2.0-t202612120830';
-import * as E from './events.js?v=1.2.0-t202612120830';
-import { storyImage, shareBlob, bookImage } from './share.js?v=1.2.0-t202612120830';
-import { tailText } from './invite.js?v=1.2.0-t202612120830'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
-import * as J from './journey.js?v=1.2.0-t202612120830';
-import * as R from './reading.js?v=1.2.0-t202612120830';
-import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=1.2.0-t202612120830';
-import { openSheet, startAdd } from './map_ui.js?v=1.2.0-t202612120830';
-import { openCard } from './card_ui.js?v=1.2.0-t202612120830';
-import { renderReading } from './reading_ui.js?v=1.2.0-t202612120830';
-import { nameModal } from './settings_ui.js?v=1.2.0-t202612120830';
-import { profileComplete } from './profile_ui.js?v=1.2.0-t202612120830';
-import { prologueHTML } from './quiz_ui.js?v=1.2.0-t202612120830'; // 物語のプロローグ（v0.33.0）
-import { openTitles } from './titles_ui.js?v=1.2.0-t202612120830'; // 称号の一覧（v0.33.2）
-import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=1.2.0-t202612120830'; // 日記（v0.39.0）
-import { renderCardBox } from './readcard.js?v=1.2.0-t202612120830'; // 読書カード（v0.39.0）
-import { renderShopTab } from './myshop_ui.js?v=1.2.0-t202612120830'; // 自分の本屋（v0.39.0）
-import { monthLineHTML, bindMonthLine, monthButtonHTML, openMonthCard, renderPrefMap } from './cards_ui.js?v=1.2.0-t202612120830'; // 月のふり返り・日本地図のカード（v1.2.0）
-import { prepCode, askHide, hidden } from './sharekit.js?v=1.2.0-t202612120830'; // シェアの前に合言葉を用意（v1.2.0）
-import { openInvite, canSend as invOK, boostInfo } from './invite.js?v=1.2.0-t202612120830'; // 友だちを誘う（v1.2.0）
+import { pagesForVol, frameOf, PREFS } from './config.js?v=1.2.0-t202612120833';
+import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120833';
+import { S, save } from './state.js?v=1.2.0-t202612120833';
+import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=1.2.0-t202612120833';
+import * as G from './game.js?v=1.2.0-t202612120833';
+import * as E from './events.js?v=1.2.0-t202612120833';
+import { storyImage, shareBlob, bookImage } from './share.js?v=1.2.0-t202612120833';
+import { tailText, countShare } from './invite.js?v=1.2.0-t202612120833'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
+import * as J from './journey.js?v=1.2.0-t202612120833';
+import * as R from './reading.js?v=1.2.0-t202612120833';
+import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=1.2.0-t202612120833';
+import { openSheet, startAdd } from './map_ui.js?v=1.2.0-t202612120833';
+import { openCard } from './card_ui.js?v=1.2.0-t202612120833';
+import { renderReading } from './reading_ui.js?v=1.2.0-t202612120833';
+import { nameModal } from './settings_ui.js?v=1.2.0-t202612120833';
+import { profileComplete } from './profile_ui.js?v=1.2.0-t202612120833';
+import { prologueHTML } from './quiz_ui.js?v=1.2.0-t202612120833'; // 物語のプロローグ（v0.33.0）
+import { openTitles } from './titles_ui.js?v=1.2.0-t202612120833'; // 称号の一覧（v0.33.2）
+import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=1.2.0-t202612120833'; // 日記（v0.39.0）
+import { renderCardBox } from './readcard.js?v=1.2.0-t202612120833'; // 読書カード（v0.39.0）
+import { renderShopTab } from './myshop_ui.js?v=1.2.0-t202612120833'; // 自分の本屋（v0.39.0）
+import { monthLineHTML, bindMonthLine, monthButtonHTML, openMonthCard, renderPrefMap } from './cards_ui.js?v=1.2.0-t202612120833'; // 月のふり返り・日本地図のカード（v1.2.0）
+import { prepCode, askHide, hidden } from './sharekit.js?v=1.2.0-t202612120833'; // シェアの前に合言葉を用意（v1.2.0）
+import { openInvite, canSend as invOK, boostInfo } from './invite.js?v=1.2.0-t202612120833'; // 友だちを誘う（v1.2.0）
 
 // ---------- 今日の物語 ----------
 function chapterHTML(ch, today = false) {
@@ -35,7 +35,7 @@ function chapterHTML(ch, today = false) {
 function shareChapter(date) { const ch = J.chapter(date); if (!ch.diary) { doShareChapter(date, false); return; }
   openModal(`<h2>この日の物語をシェア</h2><p class="hint">画像にする前に、えらんでください。</p><label class="chk"><input type="checkbox" id="sc-dy"> 「この日のこと」（日記）も画像に入れる</label><p class="muted small">入れないときは、日記は画像に出ません。</p><div class="actions"><button class="btn primary" id="sc-go">画像にする</button><button class="btn ghost" id="sc-no">やめる</button></div>`);
   $('#sc-no').onclick = closeModal; $('#sc-go').onclick = () => { const on = $('#sc-dy').checked; closeModal(); doShareChapter(date, on); }; }
-async function doShareChapter(date, withDiary) { try { const ch = J.chapter(date); const blob = await storyImage(ch, S.settings.avatar, S.settings.handle, { diary: withDiary ? ch.diary : '' }); const r = await shareBlob(blob, `story-${date}.png`, ch.title, `${ch.title}　+${ch.earned}ページ・${ch.nStores}か所 #本めぐり` + tailText()); if (r !== 'cancel') { G.noteShare('story', '', r); toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); renderStory(); } } catch (e) { toast('画像にできませんでした', 'warn'); } }
+async function doShareChapter(date, withDiary) { try { const ch = J.chapter(date); const blob = await storyImage(ch, S.settings.avatar, S.settings.handle, { diary: withDiary ? ch.diary : '' }); countShare('story'); /* シェアのボタンが押された回数（v1.2.0。12/12 見直しで、ここだけ数えていなかったのを足した） */ const r = await shareBlob(blob, `story-${date}.png`, ch.title, `${ch.title}　+${ch.earned}ページ・${ch.nStores}か所 #本めぐり` + tailText()); if (r !== 'cancel') { G.noteShare('story', '', r); toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); renderStory(); } } catch (e) { toast('画像にできませんでした', 'warn'); } }
 let wishJust = false; // 「ほしい」を押した直後だけ「送りました」を出す。開き直したあとは枠ごと出さない（11/27 ぶっくまさん「直後はいりますが、リロード後はいらないです」）
 export function renderStory() {
   const box = $('#story-today'), list = $('#chapters'); if (!box) return;
@@ -123,7 +123,7 @@ export function renderZukan() {
   $('#pf-title').onclick = openTitles; if ($('#pf-titles')) $('#pf-titles').onclick = openTitles; // 称号の一覧ともらい方（v0.33.2）
   if ($('#pf-addstore')) $('#pf-addstore').onclick = () => startAdd(); // 地図にない本屋を知らせる（v0.31.0）
   $('#pf-toggle').onclick = () => { S.settings.pfOpen = !S.settings.pfOpen; save(); renderZukan(); }; // 上の枠は、ふだんはたたんでおく（スタンプを上に。v0.13）
-  $('#pf-share').onclick = () => askHide(async () => { try { await prepCode(); /* 合言葉がまだ無い人も、作ってから画像と文面に入れる（12/12） */ const blob = await bookImage({ level: lv, stats: st, avatar: S.settings.avatar, handle: S.settings.handle, hide: hidden() }); /* めぐり帳のシェアはスタンプ帳（12/12 ぶっくまさん 案B） */ const r = await shareBlob(blob, 'honya-stampbook.png', '本めぐり', `${S.settings.handle ? S.settings.handle + '　' : ''}スタンプ帳　${st.stamps}個（第${lv}巻） #本めぐり` + tailText()); if (r !== 'cancel') G.noteShare('profile', '', r); if (r !== 'cancel') toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); } catch (e) { toast('画像にできませんでした', 'warn'); } });
+  $('#pf-share').onclick = () => askHide(async () => { try { await prepCode(); /* 合言葉がまだ無い人も、作ってから画像と文面に入れる（12/12） */ const blob = await bookImage({ level: lv, stats: st, avatar: S.settings.avatar, handle: S.settings.handle, hide: hidden() }); /* めぐり帳のシェアはスタンプ帳（12/12 ぶっくまさん 案B） */ countShare('profile'); /* シェアのボタンが押された回数（v1.2.0。12/12 見直しで、ここだけ数えていなかったのを足した） */ const r = await shareBlob(blob, 'honya-stampbook.png', '本めぐり', `${S.settings.handle ? S.settings.handle + '　' : ''}スタンプ帳　${st.stamps}個（第${lv}巻） #本めぐり` + tailText()); if (r !== 'cancel') G.noteShare('profile', '', r); if (r !== 'cancel') toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); } catch (e) { toast('画像にできませんでした', 'warn'); } });
   $$('.segmented button').forEach((b) => b.classList.toggle('active', b.dataset.sub === currentSub));
   $$('.sub[id^="sub-"]').forEach((el) => el.classList.toggle('active', el.id === 'sub-' + currentSub));
   const fr = frameOf(lv); const ids = Object.keys(S.stamps);

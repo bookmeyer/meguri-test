@@ -1,23 +1,23 @@
 // 設定の画面と、そこから開くもの：見た目・着せ替え・アイコン・ハンドルネーム・参加コード・送るもののお知らせ・記録を守る・Googleマップの★
-import { SKINS, MAP_SKINS, APP_VER, TRIAL_ON, PROFILE_ON, POLICY_VER } from './config.js?v=1.2.0-t202612120830';
-import { openProfile, profileSummary } from './profile_ui.js?v=1.2.0-t202612120830';
-import { openAvatarPicker } from './setup_ui.js?v=1.2.0-t202612120830';
-import { openGiveCode, openTakeCode, moveReward, fromOf } from './transfer_ui.js?v=1.2.0-t202612120830';
-import { homeTip, inAppName } from './start_ui.js?v=1.2.0-t202612120830';
-import { HOME_WEB } from './appmove_ui.js?v=1.2.0-t202612120830'; // ホーム画面のアイコンから開いている人への言葉（v0.39.3）
-import { $, esc, fmtDist, icon, $$, mobileOS, isStandalone, emit, todayISO, NATIVE } from './util.js?v=1.2.0-t202612120830';
-import { S, save, parseImport, replace, reset, exportJSON } from './state.js?v=1.2.0-t202612120830';
-import { sfx } from './audio.js?v=1.2.0-t202612120830';
-import { POS } from './position.js?v=1.2.0-t202612120830';
-import { addCustom, STORES, DATA_DATE, rebuild, unhideAll } from './data.js?v=1.2.0-t202612120830';
-import * as MAP from './map.js?v=1.2.0-t202612120830';
-import * as E from './events.js?v=1.2.0-t202612120830';
-import * as GI from './gimport.js?v=1.2.0-t202612120830';
-import { openModal, closeModal, toast, refreshHud, switchView, confirmBox } from './ui.js?v=1.2.0-t202612120830';
-import { applyMapStates, updateNear, updateAreaChip, setTrialUI } from './map_ui.js?v=1.2.0-t202612120830';
-import { openInbox } from './inbox_ui.js?v=1.2.0-t202612120830';
-import { openInvite, canSend as invOK } from './invite.js?v=1.2.0-t202612120830'; // 友だちを誘う（v1.2.0）
-import { reviewUrl } from './review.js?v=1.2.0-t202612120830'; // レビューを書く（v1.2.0）
+import { SKINS, MAP_SKINS, APP_VER, TRIAL_ON, PROFILE_ON, POLICY_VER } from './config.js?v=1.2.0-t202612120833';
+import { openProfile, profileSummary } from './profile_ui.js?v=1.2.0-t202612120833';
+import { openAvatarPicker } from './setup_ui.js?v=1.2.0-t202612120833';
+import { openGiveCode, openTakeCode, moveReward, fromOf } from './transfer_ui.js?v=1.2.0-t202612120833';
+import { homeTip, inAppName } from './start_ui.js?v=1.2.0-t202612120833';
+import { HOME_WEB } from './appmove_ui.js?v=1.2.0-t202612120833'; // ホーム画面のアイコンから開いている人への言葉（v0.39.3）
+import { $, esc, fmtDist, icon, $$, mobileOS, isStandalone, emit, todayISO, NATIVE } from './util.js?v=1.2.0-t202612120833';
+import { S, save, parseImport, replace, reset, exportJSON } from './state.js?v=1.2.0-t202612120833';
+import { sfx } from './audio.js?v=1.2.0-t202612120833';
+import { POS } from './position.js?v=1.2.0-t202612120833';
+import { addCustom, STORES, DATA_DATE, rebuild, unhideAll } from './data.js?v=1.2.0-t202612120833';
+import * as MAP from './map.js?v=1.2.0-t202612120833';
+import * as E from './events.js?v=1.2.0-t202612120833';
+import * as GI from './gimport.js?v=1.2.0-t202612120833';
+import { openModal, closeModal, toast, refreshHud, switchView, confirmBox } from './ui.js?v=1.2.0-t202612120833';
+import { applyMapStates, updateNear, updateAreaChip, setTrialUI } from './map_ui.js?v=1.2.0-t202612120833';
+import { openInbox } from './inbox_ui.js?v=1.2.0-t202612120833';
+import { openInvite, canSend as invOK } from './invite.js?v=1.2.0-t202612120833'; // 友だちを誘う（v1.2.0）
+import { reviewUrl } from './review.js?v=1.2.0-t202612120833'; // レビューを書く（v1.2.0）
 
 // ---------- Googleマップの★を読み込む ----------
 export function googleHelp() {

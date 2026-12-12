@@ -1,22 +1,22 @@
 // スタンプを押す：チェックイン → スタンプの画面（道中のまとめ・読書）→ シェア・紙ふぶき
-import { PG, WALK } from './config.js?v=1.2.0-t202612120830';
-import { weekKey, stars, esc, $, fmtDist, icon, $$, emit, fmtMin, prefOf } from './util.js?v=1.2.0-t202612120830';
-import { S } from './state.js?v=1.2.0-t202612120830';
-import { sfx, haptic } from './audio.js?v=1.2.0-t202612120830';
-import { POS } from './position.js?v=1.2.0-t202612120830';
-import { isFeat, placeWord, rarityOf, pickOpen, BYID, stampSVG, rarityText, stampInk } from './data.js?v=1.2.0-t202612120830';
-import { ensureStampData } from './shops.js?v=1.2.0-t202612120830';
-import * as G from './game.js?v=1.2.0-t202612120830';
-import * as E from './events.js?v=1.2.0-t202612120830';
-import { stampImage, shareBlob } from './share.js?v=1.2.0-t202612120830';
-import * as J from './journey.js?v=1.2.0-t202612120830';
-import * as R from './reading.js?v=1.2.0-t202612120830';
-import { openModal, closeModal, closeSheet, refreshHud, toast } from './ui.js?v=1.2.0-t202612120830';
-import { applyMapStates, openSheet } from './map_ui.js?v=1.2.0-t202612120830';
-import { startCard } from './card_ui.js?v=1.2.0-t202612120830';
-import * as SK from './sharekit.js?v=1.2.0-t202612120830'; // シェアの1タップ・店名を隠す（v1.2.0）
-import * as INV from './invite.js?v=1.2.0-t202612120830'; // 旅立ちの枠・誘う1行（v1.2.0）
-import { openPrefCard } from './cards_ui.js?v=1.2.0-t202612120830'; // 新しい県で押したときの日本地図のカード（v1.2.0）
+import { PG, WALK } from './config.js?v=1.2.0-t202612120833';
+import { weekKey, stars, esc, $, fmtDist, icon, $$, emit, fmtMin, prefOf } from './util.js?v=1.2.0-t202612120833';
+import { S } from './state.js?v=1.2.0-t202612120833';
+import { sfx, haptic } from './audio.js?v=1.2.0-t202612120833';
+import { POS } from './position.js?v=1.2.0-t202612120833';
+import { isFeat, placeWord, rarityOf, pickOpen, BYID, stampSVG, rarityText, stampInk } from './data.js?v=1.2.0-t202612120833';
+import { ensureStampData } from './shops.js?v=1.2.0-t202612120833';
+import * as G from './game.js?v=1.2.0-t202612120833';
+import * as E from './events.js?v=1.2.0-t202612120833';
+import { stampImage, shareBlob } from './share.js?v=1.2.0-t202612120833';
+import * as J from './journey.js?v=1.2.0-t202612120833';
+import * as R from './reading.js?v=1.2.0-t202612120833';
+import { openModal, closeModal, closeSheet, refreshHud, toast } from './ui.js?v=1.2.0-t202612120833';
+import { applyMapStates, openSheet } from './map_ui.js?v=1.2.0-t202612120833';
+import { startCard } from './card_ui.js?v=1.2.0-t202612120833';
+import * as SK from './sharekit.js?v=1.2.0-t202612120833'; // シェアの1タップ・店名を隠す（v1.2.0）
+import * as INV from './invite.js?v=1.2.0-t202612120833'; // 旅立ちの枠・誘う1行（v1.2.0）
+import { openPrefCard } from './cards_ui.js?v=1.2.0-t202612120833'; // 新しい県で押したときの日本地図のカード（v1.2.0）
 
 // ---------- チェックイン → スタンプ ----------
 export function startCheckin(st, near) {
