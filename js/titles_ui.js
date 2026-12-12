@@ -1,12 +1,12 @@
 // 称号の一覧と、もらい方（v0.33.2）
 // 11/21 ぶっくまさん「称号の意味やどんな種類があるのかわからないという声がありました」
 // めぐり帳の「称号「○○」」と、称号の並びの「称号の一覧」から開く。種類ごとに、もらったもの・まだのもの（あといくつ）を全部見せる
-import { esc, APPX_READ } from './util.js?v=1.2.0-t202612120612';
-import { S } from './state.js?v=1.2.0-t202612120612';
-import * as G from './game.js?v=1.2.0-t202612120612';
-import { openModal, closeModal } from './ui.js?v=1.2.0-t202612120612';
-import { openTitleCard } from './cards_ui.js?v=1.2.0-t202612120612'; // もらった称号はいつでもカードに（v1.2.0）
-import { openInvite } from './invite.js?v=1.2.0-t202612120612';
+import { esc, APPX_READ } from './util.js?v=1.2.0-t202612120613';
+import { S } from './state.js?v=1.2.0-t202612120613';
+import * as G from './game.js?v=1.2.0-t202612120613';
+import { openModal, closeModal } from './ui.js?v=1.2.0-t202612120613';
+import { openTitleCard } from './cards_ui.js?v=1.2.0-t202612120613'; // もらった称号はいつでもカードに（v1.2.0）
+import { openInvite } from './invite.js?v=1.2.0-t202612120613';
 
 // 種類（kind）ごとのまとまり。unit：「あと○○」の単位
 const GROUPS = [
