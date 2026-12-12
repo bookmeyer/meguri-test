@@ -1,16 +1,16 @@
 // ちかく（view-radar）：近い店・書店員さんの1冊・行きたい店・ピンの色の見方
-import { RANGE_M, TRIAL_ON, MAP_CREDIT } from './config.js?v=1.2.0-t202612120603';
-import { $, esc, fmtDist, arrowOf, bearing, icon, $$, dist, prefOf, stars } from './util.js?v=1.2.0-t202612120603';
-import { hasPos, POS } from './position.js?v=1.2.0-t202612120603';
-import { STORES, bookTitle, pickOpen, isFeat, rarityOf } from './data.js?v=1.2.0-t202612120603';
-import * as MAP from './map.js?v=1.2.0-t202612120603';
-import * as G from './game.js?v=1.2.0-t202612120603';
-import * as J from './journey.js?v=1.2.0-t202612120603';
-import { dirLink, stopLinks, switchView, emptyBox } from './ui.js?v=1.2.0-t202612120603';
-import { openSheet, locate, setTrialUI, warp, NEAR, startAdd } from './map_ui.js?v=1.2.0-t202612120603';
-import { hasCard, liveEvents, narrow } from './events.js?v=1.2.0-t202612120603';
-import { S } from './state.js?v=1.2.0-t202612120603';
-import { GENRES, picUrl, postAge } from './shops.js?v=1.2.0-t202612120603';
+import { RANGE_M, TRIAL_ON, MAP_CREDIT } from './config.js?v=1.2.0-t202612120605';
+import { $, esc, fmtDist, arrowOf, bearing, icon, $$, dist, prefOf, stars } from './util.js?v=1.2.0-t202612120605';
+import { hasPos, POS } from './position.js?v=1.2.0-t202612120605';
+import { STORES, bookTitle, pickOpen, isFeat, rarityOf } from './data.js?v=1.2.0-t202612120605';
+import * as MAP from './map.js?v=1.2.0-t202612120605';
+import * as G from './game.js?v=1.2.0-t202612120605';
+import * as J from './journey.js?v=1.2.0-t202612120605';
+import { dirLink, stopLinks, switchView, emptyBox } from './ui.js?v=1.2.0-t202612120605';
+import { openSheet, locate, setTrialUI, warp, NEAR, startAdd } from './map_ui.js?v=1.2.0-t202612120605';
+import { hasCard, liveEvents, narrow } from './events.js?v=1.2.0-t202612120605';
+import { S } from './state.js?v=1.2.0-t202612120605';
+import { GENRES, picUrl, postAge } from './shops.js?v=1.2.0-t202612120605';
 
 // ---------- ちかく：行きたい店（近い順） ----------
 export function renderRadarWants() {

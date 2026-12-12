@@ -3,15 +3,15 @@
 //  - 称号カード：お祝いの画面と、称号の一覧の「カード」から（いつでも作り直せる）
 //  - 日本地図カード：「県」タブから・新しい県で押したとき（スタンプの画面）
 //  - お祝いの画面：ふだんの瞬間に新しくもらった称号。スタンプの画面が閉じてから出す（重ねない）・いくつかは1つの画面に。音・振動・赤い光なし
-import { MONTH_CARD_FROM, PREF_LEVELS } from './config.js?v=1.2.0-t202612120603';
-import { esc, $, todayISO, on, monthKey } from './util.js?v=1.2.0-t202612120603';
-import { S } from './state.js?v=1.2.0-t202612120603';
-import * as G from './game.js?v=1.2.0-t202612120603';
-import * as C from './cards.js?v=1.2.0-t202612120603';
-import * as SK from './sharekit.js?v=1.2.0-t202612120603';
-import * as INV from './invite.js?v=1.2.0-t202612120603';
-import { openModal, closeModal } from './ui.js?v=1.2.0-t202612120603';
-import { maybeReview } from './review.js?v=1.2.0-t202612120603';
+import { MONTH_CARD_FROM, PREF_LEVELS } from './config.js?v=1.2.0-t202612120605';
+import { esc, $, todayISO, on, monthKey } from './util.js?v=1.2.0-t202612120605';
+import { S } from './state.js?v=1.2.0-t202612120605';
+import * as G from './game.js?v=1.2.0-t202612120605';
+import * as C from './cards.js?v=1.2.0-t202612120605';
+import * as SK from './sharekit.js?v=1.2.0-t202612120605';
+import * as INV from './invite.js?v=1.2.0-t202612120605';
+import { openModal, closeModal } from './ui.js?v=1.2.0-t202612120605';
+import { maybeReview } from './review.js?v=1.2.0-t202612120605';
 
 // ---------- 月のふり返り ----------
 const preview = () => { try { return localStorage.getItem('meguri_month_preview') === '1'; } catch (e) { return false; } }; // 作る人が試すとき（1/1 より前に見る）
