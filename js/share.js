@@ -1,12 +1,12 @@
 // シェア用の画像（スタンプ・常連度・カード・プレイヤーカード）
-import { prefOf, stars, fmtDate, todayISO } from './util.js?v=1.2.0-t202612120651';
-import { S } from './state.js?v=1.2.0-t202612120651';
-import { stampInk, stampSVG, rarityOf, rarityText, BYID } from './data.js?v=1.2.0-t202612120651';
-import { ensureStampData } from './shops.js?v=1.2.0-t202612120651';
+import { prefOf, stars, fmtDate, todayISO } from './util.js?v=1.2.0-t202612120723';
+import { S } from './state.js?v=1.2.0-t202612120723';
+import { stampInk, stampSVG, rarityOf, rarityText, BYID } from './data.js?v=1.2.0-t202612120723';
+import { ensureStampData } from './shops.js?v=1.2.0-t202612120723';
 const stampPic = async (st, size, opts) => { await ensureStampData(st); return svgToImage(stampSVG(st, true, size, opts)); };
 const HIDE = { nolabel: 1, photo: '' }; // お店の名前を隠す（v1.2.0）：スタンプの名前の帯と、店から届いた写真を出さない // スタンプの写真（v0.26.0）は data URL にしてから描く
-import { snapshotAt } from './map.js?v=1.2.0-t202612120651';
-import { regularInfo } from './game.js?v=1.2.0-t202612120651';
+import { snapshotAt } from './map.js?v=1.2.0-t202612120723';
+import { regularInfo } from './game.js?v=1.2.0-t202612120723';
 
 const PAPER = '#FFF8EA', INK = '#1B1B1B', INK2 = '#5A554D', SHU = '#FF6A48', LINE = '#1B1B1B';
 const DISP = '"Mochiy Pop P One","Zen Maru Gothic","Hiragino Sans",sans-serif', BODY = '"Zen Maru Gothic","Hiragino Sans",sans-serif';
@@ -46,7 +46,7 @@ async function sheetArt(g, W, AH, st, reg, ink, opts) {
   g.save(); rrect(g, X, Y, S2, AH, 36); g.clip();
   g.fillStyle = '#FFFFFF'; g.fillRect(X, Y, S2, AH);
   g.fillStyle = '#FFD447'; g.fillRect(X, Y, S2, HB); g.fillStyle = INK; g.fillRect(X, Y + HB - 4, S2, 4);
-  const order = Object.keys(S.stamps).sort((a, b) => String((S.stamps[a] || {}).d || '').localeCompare(String((S.stamps[b] || {}).d || '')) || (a === st.i ? 1 : 0) - (b === st.i ? 1 : 0));
+  const order = Object.keys(S.stamps).sort((a, b) => String((S.stamps[a] || {}).d || '').localeCompare(String((S.stamps[b] || {}).d || '')) || (st && a === st.i ? 1 : 0) - (st && b === st.i ? 1 : 0)); /* st が無いとき（地図にない店だけのとき）も止まらないように（12/12） */
   if (st && !order.includes(st.i)) order.push(st.i);
   const n = order.length, pos = st ? order.indexOf(st.i) + 1 : 0; /* st が無い（まだ1つも無い）ときは、空きマスだけ */
   g.textBaseline = 'alphabetic'; g.fillStyle = INK; g.textAlign = 'left'; g.font = `40px ${DISP}`; g.fillText('スタンプ帳', X + 40, Y + 80);
