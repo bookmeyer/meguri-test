@@ -1,14 +1,14 @@
 // カードの画像（v1.2.0・12/12 依頼文 ②）：月のふり返り・称号・県の塗りつぶし日本地図
 // 縦 1080×1350（share.js のシェア画像と同じ大きさ・同じ紙の色と字）。時刻は入れない・書店員さんの1冊の書名は入れない
 // 「お店の名前を隠す」のとき：店名は出さない（スタンプは名前の帯なし・店の写真なし）。日本地図は数字だけの版
-import { PREF_LEVELS, PREFS } from './config.js?v=1.2.0-t202612120613';
-import { prefOf, todayISO } from './util.js?v=1.2.0-t202612120613';
-import { S } from './state.js?v=1.2.0-t202612120613';
-import { BYID, stampSVG } from './data.js?v=1.2.0-t202612120613';
-import { ensureStampData } from './shops.js?v=1.2.0-t202612120613';
-import { invFooter, invCode } from './share.js?v=1.2.0-t202612120613';
-import * as G from './game.js?v=1.2.0-t202612120613';
-import * as J from './journey.js?v=1.2.0-t202612120613';
+import { PREF_LEVELS, PREFS } from './config.js?v=1.2.0-t202612120614';
+import { prefOf, todayISO } from './util.js?v=1.2.0-t202612120614';
+import { S } from './state.js?v=1.2.0-t202612120614';
+import { BYID, stampSVG } from './data.js?v=1.2.0-t202612120614';
+import { ensureStampData } from './shops.js?v=1.2.0-t202612120614';
+import { invFooter, invCode } from './share.js?v=1.2.0-t202612120614';
+import * as G from './game.js?v=1.2.0-t202612120614';
+import * as J from './journey.js?v=1.2.0-t202612120614';
 
 const PAPER = '#FFF8EA', INK = '#1B1B1B', INK2 = '#5A554D', SHU = '#FF6A48', LINE = '#1B1B1B';
 const TILE = [['#FFE1D6', SHU], ['#D9F1EE', '#1F8F86'], ['#FFF0C2', '#C98A00'], ['#E6E1FF', '#5B4BC4']];
