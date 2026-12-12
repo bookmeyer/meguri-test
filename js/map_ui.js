@@ -1,25 +1,25 @@
 // 地図の画面：現在地まわり（射程・いちばん近い店）・ピンの状態・現在地とお試し歩き・店のページ・さがす・店を足す・行きたい店のお知らせ
-import { RANGE_M, TERRITORY_M, PG, TRIAL_ON, PREFS, MAP_CREDIT } from './config.js?v=1.2.0-t202612120844';
-import { $, arrowOf, bearing, icon, fmtDist, esc, dist, $$, emit, fmtDate, gmapDir, stars, gmapPlace, prefOf, hasPref } from './util.js?v=1.2.0-t202612120844';
+import { RANGE_M, TERRITORY_M, PG, TRIAL_ON, PREFS, MAP_CREDIT } from './config.js?v=1.2.0-t202612120902';
+import { $, arrowOf, bearing, icon, fmtDist, esc, dist, $$, emit, fmtDate, gmapDir, stars, gmapPlace, prefOf, hasPref } from './util.js?v=1.2.0-t202612120902';
 // 店のページの住所（v1.1.0。12/6 ぶっくまさん「埼玉県の表記はなくしたい」）：住所に県の名前があれば住所だけ。県のない住所は、データの県を頭に付ける（近さで決めた県は付けない）
 const addrLine = (st) => (hasPref(st.a) || !st.p ? esc(st.a) : esc(st.p + st.a));
-import { S, save } from './state.js?v=1.2.0-t202612120844';
-import { unlock, sfx } from './audio.js?v=1.2.0-t202612120844';
-import { hasPos, POS, startWatch, setTrial, setPos, jumped, setFollow } from './position.js?v=1.2.0-t202612120844';
-import { STORES, BYID, isLib, isFeat, rarityOf, pickOpen, placeWord, bookTitle, stampSVG, rarityText, lookupIsbn, hideStore, renameStore, search, FEAT, addPending } from './data.js?v=1.2.0-t202612120844';
-import * as MAP from './map.js?v=1.2.0-t202612120844';
-import * as G from './game.js?v=1.2.0-t202612120844';
-import * as E from './events.js?v=1.2.0-t202612120844';
-import * as J from './journey.js?v=1.2.0-t202612120844';
-import { dirLink, openModal, closeModal, stopLinks, toast, closeSheet, refreshHud, currentView, switchView, syncStatusCard } from './ui.js?v=1.2.0-t202612120844';
-import { startCheckin, shareStampUI } from './checkin_ui.js?v=1.2.0-t202612120844';
-import { startCard } from './card_ui.js?v=1.2.0-t202612120844';
-import * as SH from './shops.js?v=1.2.0-t202612120844';
-import { addReading } from './reading.js?v=1.2.0-t202612120844';
-import { todayISO, NATIVE, mobileOS } from './util.js?v=1.2.0-t202612120844';
-import { xBoxHTML, mountX } from './xembed.js?v=1.2.0-t202612120844';
-import { showBand, hideBand } from './start_ui.js?v=1.2.0-t202612120844';
-import { openInbox } from './inbox_ui.js?v=1.2.0-t202612120844';
+import { S, save } from './state.js?v=1.2.0-t202612120902';
+import { unlock, sfx } from './audio.js?v=1.2.0-t202612120902';
+import { hasPos, POS, startWatch, setTrial, setPos, jumped, setFollow } from './position.js?v=1.2.0-t202612120902';
+import { STORES, BYID, isLib, isFeat, rarityOf, pickOpen, placeWord, bookTitle, stampSVG, rarityText, lookupIsbn, hideStore, renameStore, search, FEAT, addPending } from './data.js?v=1.2.0-t202612120902';
+import * as MAP from './map.js?v=1.2.0-t202612120902';
+import * as G from './game.js?v=1.2.0-t202612120902';
+import * as E from './events.js?v=1.2.0-t202612120902';
+import * as J from './journey.js?v=1.2.0-t202612120902';
+import { dirLink, openModal, closeModal, stopLinks, toast, closeSheet, refreshHud, currentView, switchView, syncStatusCard } from './ui.js?v=1.2.0-t202612120902';
+import { startCheckin, shareStampUI } from './checkin_ui.js?v=1.2.0-t202612120902';
+import { startCard } from './card_ui.js?v=1.2.0-t202612120902';
+import * as SH from './shops.js?v=1.2.0-t202612120902';
+import { addReading } from './reading.js?v=1.2.0-t202612120902';
+import { todayISO, NATIVE, mobileOS } from './util.js?v=1.2.0-t202612120902';
+import { xBoxHTML, mountX } from './xembed.js?v=1.2.0-t202612120902';
+import { showBand, hideBand } from './start_ui.js?v=1.2.0-t202612120902';
+import { openInbox } from './inbox_ui.js?v=1.2.0-t202612120902';
 
 // ---------- 行きたい店のお知らせ（地図の下に出る帯） ----------
 let waTimer = null;

@@ -1,10 +1,10 @@
 // 窓口をアプリの中で開く（v0.37.0）：設定の「書店・図書館の方へ」「お問い合わせ・ご要望」と、店のページの「この店の方へ」から
-import { APP_VER } from './config.js?v=1.2.0-t202612120844';
-import { $ } from './util.js?v=1.2.0-t202612120844';
-import { openModal, closeModal, toast } from './ui.js?v=1.2.0-t202612120844';
-import { apiBase, deviceId } from './events.js?v=1.2.0-t202612120844';
-import { search } from './data.js?v=1.2.0-t202612120844';
-import { mountInbox } from './inbox.js?v=1.2.0-t202612120844';
+import { APP_VER } from './config.js?v=1.2.0-t202612120902';
+import { $ } from './util.js?v=1.2.0-t202612120902';
+import { openModal, closeModal, toast } from './ui.js?v=1.2.0-t202612120902';
+import { apiBase, deviceId } from './events.js?v=1.2.0-t202612120902';
+import { search } from './data.js?v=1.2.0-t202612120902';
+import { mountInbox } from './inbox.js?v=1.2.0-t202612120902';
 
 const find = async (w) => search(w, 12).filter((s) => !s.demo && !s.custom).map((s) => ({ i: s.i, n: s.n, a: s.a || (s.aa ? s.aa + ' 付近' : '') }));
 

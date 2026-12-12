@@ -1,28 +1,28 @@
 // めぐり帳（view-zukan）：スタンプ・本・物語・月のふり返り・県
-import { pagesForVol, frameOf, PREFS } from './config.js?v=1.2.0-t202612120844';
-import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120844';
-import { S, save } from './state.js?v=1.2.0-t202612120844';
-import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=1.2.0-t202612120844';
-import * as G from './game.js?v=1.2.0-t202612120844';
-import * as E from './events.js?v=1.2.0-t202612120844';
-import { storyImage, shareBlob, bookImage } from './share.js?v=1.2.0-t202612120844';
-import { tailText, countShare } from './invite.js?v=1.2.0-t202612120844'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
-import * as J from './journey.js?v=1.2.0-t202612120844';
-import * as R from './reading.js?v=1.2.0-t202612120844';
-import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=1.2.0-t202612120844';
-import { openSheet, startAdd } from './map_ui.js?v=1.2.0-t202612120844';
-import { openCard } from './card_ui.js?v=1.2.0-t202612120844';
-import { renderReading } from './reading_ui.js?v=1.2.0-t202612120844';
-import { nameModal } from './settings_ui.js?v=1.2.0-t202612120844';
-import { profileComplete } from './profile_ui.js?v=1.2.0-t202612120844';
-import { prologueHTML } from './quiz_ui.js?v=1.2.0-t202612120844'; // 物語のプロローグ（v0.33.0）
-import { openTitles } from './titles_ui.js?v=1.2.0-t202612120844'; // 称号の一覧（v0.33.2）
-import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=1.2.0-t202612120844'; // 日記（v0.39.0）
-import { renderCardBox } from './readcard.js?v=1.2.0-t202612120844'; // 読書カード（v0.39.0）
-import { renderShopTab } from './myshop_ui.js?v=1.2.0-t202612120844'; // 自分の本屋（v0.39.0）
-import { monthLineHTML, bindMonthLine, monthButtonHTML, openMonthCard, renderPrefMap } from './cards_ui.js?v=1.2.0-t202612120844'; // 月のふり返り・日本地図のカード（v1.2.0）
-import { prepCode, askHide, hidden } from './sharekit.js?v=1.2.0-t202612120844'; // シェアの前に合言葉を用意（v1.2.0）
-import { openInvite, canSend as invOK, boostInfo } from './invite.js?v=1.2.0-t202612120844'; // 友だちを誘う（v1.2.0）
+import { pagesForVol, frameOf, PREFS } from './config.js?v=1.2.0-t202612120902';
+import { esc, icon, $, todayISO, $$, fmtDate, prefOf, fmtMin, APPX, APPX_READ } from './util.js?v=1.2.0-t202612120902';
+import { S, save } from './state.js?v=1.2.0-t202612120902';
+import { BYID, rarityOf, STORES, stampSVG } from './data.js?v=1.2.0-t202612120902';
+import * as G from './game.js?v=1.2.0-t202612120902';
+import * as E from './events.js?v=1.2.0-t202612120902';
+import { storyImage, shareBlob, bookImage } from './share.js?v=1.2.0-t202612120902';
+import { tailText, countShare } from './invite.js?v=1.2.0-t202612120902'; // 画像に合言葉が入るときは、文面に合言葉とリンク（v1.2.0）
+import * as J from './journey.js?v=1.2.0-t202612120902';
+import * as R from './reading.js?v=1.2.0-t202612120902';
+import { toast, openModal, closeModal, currentSub, emptyBox } from './ui.js?v=1.2.0-t202612120902';
+import { openSheet, startAdd } from './map_ui.js?v=1.2.0-t202612120902';
+import { openCard } from './card_ui.js?v=1.2.0-t202612120902';
+import { renderReading } from './reading_ui.js?v=1.2.0-t202612120902';
+import { nameModal } from './settings_ui.js?v=1.2.0-t202612120902';
+import { profileComplete } from './profile_ui.js?v=1.2.0-t202612120902';
+import { prologueHTML } from './quiz_ui.js?v=1.2.0-t202612120902'; // 物語のプロローグ（v0.33.0）
+import { openTitles } from './titles_ui.js?v=1.2.0-t202612120902'; // 称号の一覧（v0.33.2）
+import { diaryHTML, diaryTeaser, openDiary, pickDayDiary } from './diary.js?v=1.2.0-t202612120902'; // 日記（v0.39.0）
+import { renderCardBox } from './readcard.js?v=1.2.0-t202612120902'; // 読書カード（v0.39.0）
+import { renderShopTab } from './myshop_ui.js?v=1.2.0-t202612120902'; // 自分の本屋（v0.39.0）
+import { monthLineHTML, bindMonthLine, monthButtonHTML, openMonthCard, renderPrefMap } from './cards_ui.js?v=1.2.0-t202612120902'; // 月のふり返り・日本地図のカード（v1.2.0）
+import { prepCode, askHide, hidden } from './sharekit.js?v=1.2.0-t202612120902'; // シェアの前に合言葉を用意（v1.2.0）
+import { openInvite, canSend as invOK, boostInfo } from './invite.js?v=1.2.0-t202612120902'; // 友だちを誘う（v1.2.0）
 
 // ---------- 今日の物語 ----------
 function chapterHTML(ch, today = false) {
@@ -32,10 +32,11 @@ function chapterHTML(ch, today = false) {
   return `<div class="story"><div class="ch-sub">本めぐり　${S.settings.handle ? esc(S.settings.handle) + 'の物語' : 'その日の物語'}</div><div class="ch-title">${esc(ch.title)}</div><div class="story-body">${body}${APPX && ch.removed && ch.removed.length ? `<p class="ln-rm"><button type="button" class="linkish" data-rm="${esc(ch.date)}">消した行（${ch.removed.length}）</button></p>` : ''}</div><div class="story-stats">${stats.map((s) => `<span>${s}</span>`).join('')}</div>${APPX ? diaryHTML(ch.date) : today ? diaryTeaser() : ''}</div>`; // 日記はアプリ版だけ
 }
 // 日記がある日は、画像に入れるかを選ぶ（はじめは入れない。v0.39.0）
-function shareChapter(date) { const ch = J.chapter(date); if (!ch.diary) { doShareChapter(date, false); return; }
+function shareChapter(date) { askHide(() => shareChapterNow(date)); } /* 「お店の名前を隠す」を効かせる（はじめての人は先に選ぶ・12/12） */
+function shareChapterNow(date) { const ch = J.chapter(date); if (!ch.diary) { doShareChapter(date, false); return; }
   openModal(`<h2>この日の物語をシェア</h2><p class="hint">画像にする前に、えらんでください。</p><label class="chk"><input type="checkbox" id="sc-dy"> 「この日のこと」（日記）も画像に入れる</label><p class="muted small">入れないときは、日記は画像に出ません。</p><div class="actions"><button class="btn primary" id="sc-go">画像にする</button><button class="btn ghost" id="sc-no">やめる</button></div>`);
   $('#sc-no').onclick = closeModal; $('#sc-go').onclick = () => { const on = $('#sc-dy').checked; closeModal(); doShareChapter(date, on); }; }
-async function doShareChapter(date, withDiary) { try { const ch = J.chapter(date); const blob = await storyImage(ch, S.settings.avatar, S.settings.handle, { diary: withDiary ? ch.diary : '' }); countShare('story'); /* シェアのボタンが押された回数（v1.2.0。12/12 見直しで、ここだけ数えていなかったのを足した） */ const r = await shareBlob(blob, `story-${date}.png`, ch.title, `${ch.title}　+${ch.earned}ページ・${ch.nStores}か所 #本めぐり` + tailText()); if (r !== 'cancel') { G.noteShare('story', '', r); toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); renderStory(); } } catch (e) { toast('画像にできませんでした', 'warn'); } }
+async function doShareChapter(date, withDiary) { try { await prepCode(); const ch0 = J.chapter(date), ch = hidden() ? J.maskedChapter(ch0) : ch0; /* 隠すときは店の名前を「A書店」「B図書館」に（12/12 ぶっくまさん） */ const blob = await storyImage(ch, S.settings.avatar, S.settings.handle, { diary: withDiary ? ch.diary : '' }); countShare('story'); /* シェアのボタンが押された回数（v1.2.0。12/12 見直しで、ここだけ数えていなかったのを足した） */ const r = await shareBlob(blob, `story-${date}.png`, ch.title, `${ch.title}　+${ch.earned}ページ・${ch.nStores}か所 #本めぐり` + tailText()); if (r !== 'cancel') { G.noteShare('story', '', r); toast(r === 'saved' ? '画像を保存しました' : 'シェアしました', 'ok'); renderStory(); } } catch (e) { toast('画像にできませんでした', 'warn'); } }
 let wishJust = false; // 「ほしい」を押した直後だけ「送りました」を出す。開き直したあとは枠ごと出さない（11/27 ぶっくまさん「直後はいりますが、リロード後はいらないです」）
 export function renderStory() {
   const box = $('#story-today'), list = $('#chapters'); if (!box) return;
